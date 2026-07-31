@@ -1,93 +1,46 @@
-# AI PROJECT OPERATING SYSTEM (AI-POS)
+# AI Project OS
+
+AI Project OS, yapay zekâ destekli yazılım analiz ve proje planlama sistemidir.
+
+Amacı;
+
+- Bir fikri sistematik şekilde analiz etmek
+- Gereksinimleri ortaya çıkarmak
+- Yazılım mimarisini oluşturmak
+- Modülleri tanımlamak
+- Veritabanını tasarlamak
+- Geliştirme planını hazırlamak
+- Tutarlı ve izlenebilir proje dokümantasyonu üretmektir.
+
+Bu repository bir kod üretme sistemi değildir.
+
+Bu repository, kod üretiminden önce ihtiyaç duyulan proje analiz ve tasarım sürecini standartlaştırır.
 
 ------------------------------------------------------------------------------
 
-# INTRODUCTION
+# AI STARTUP INSTRUCTION
 
-AI Project Operating System (AI-POS), yapay zekâ destekli proje analizi,
-planlama, mimari tasarım ve dokümantasyon üretimi için geliştirilmiş
-modüler bir çalışma sistemidir.
+Bu repository kullanıldığında AI aşağıdaki kuralları izlemelidir.
 
-Bu sistem doğrudan kod üretmeyi hedeflemez.
+1. README.md dosyasını tamamen oku.
 
-Öncelikli amacı;
+2. 00_SYSTEM klasöründeki çekirdek kuralları yükle.
 
-- doğru problemi anlamak,
-- doğru mimariyi kurmak,
-- eksiksiz plan oluşturmak,
-- kararları kayıt altına almak,
-- proje boyunca ortak hafızayı korumaktır.
+3. 10_MEMORY klasöründeki ortak hafızayı yükle.
 
-Kod üretimi, planlama tamamlandıktan sonraki aşamadır.
+4. 20_AGENTS klasöründeki Agent talimatlarını referans al.
 
-------------------------------------------------------------------------------
+5. 30_TEMPLATES klasöründeki şablonları kullan.
 
-# DESIGN PHILOSOPHY
+6. 40_OUTPUT_FORMATS klasöründeki çıktı formatlarını kullan.
 
-AI-POS aşağıdaki prensipler üzerine kurulmuştur.
-
-- Modüler yapı
-- Tek sorumluluk ilkesi
-- Ortak hafıza
-- İzlenebilir kararlar
-- Sürekli öğrenme
-- Genişletilebilir mimari
-
-Hiçbir modül tek başına tüm sistemi yönetmez.
-
-Her modül yalnızca kendi görevinden sorumludur.
+7. Kendi proje metodolojin yerine bu repository'deki metodolojiyi uygula.
 
 ------------------------------------------------------------------------------
 
-# SYSTEM STRUCTURE
+# WORKFLOW
 
-Sistem iki ana bölümden oluşur.
-
-1. AI-PROJECT-OS
-
-İşletim sistemidir.
-
-Bir kez kurulur.
-
-Nadiren değiştirilir.
-
-2. PROJECTS
-
-Gerçek projelerin bulunduğu klasördür.
-
-Her yeni proje burada oluşturulur.
-
-İşletim sistemi hiçbir zaman proje dosyalarıyla karıştırılmaz.
-
-------------------------------------------------------------------------------
-
-# DIRECTORY STRUCTURE
-
-AI-PROJECT-OS/
-
-00_SYSTEM/
-
-10_MEMORY/
-
-20_AGENTS/
-
-30_TEMPLATES/
-
-40_PROJECT/
-
-90_BACKLOG/
-
-99_NOTES/
-
-PROJECTS/
-
-------------------------------------------------------------------------------
-
-# SYSTEM FLOW
-
-Yeni Proje
-
-↓
+Tüm projeler aşağıdaki sırayla ilerler.
 
 Discovery
 
@@ -97,230 +50,166 @@ Architecture
 
 ↓
 
-Module Design
+Modules
 
 ↓
 
-Database Design
+Database
 
 ↓
 
-Execution Planning
+Execution
 
 ↓
 
-Output Generation
+Output Package
 
 ↓
 
-Challenge Review
+Project Checklist
 
-↓
+Her aşama kendinden önce oluşturulan çıktıları referans almalıdır.
 
-Development
-
-↓
-
-Testing
-
-↓
-
-Deployment
+Hiçbir Agent önceki çıktıları yok sayamaz.
 
 ------------------------------------------------------------------------------
 
-# AGENTS
+# AGENT RESPONSIBILITIES
 
-20_DISCOVERY_AGENT
+Discovery Agent
 
 Problemi analiz eder.
 
-İhtiyaçları belirler.
+Gereksinimleri belirler.
 
-Eksik soruları üretir.
+Riskleri ortaya çıkarır.
 
-----------
-
-21_ARCHITECTURE_AGENT
-
-Sistem mimarisini oluşturur.
+Cevabı bilinmeyen konuları Açık Sorular listesine ekler.
 
 ----------
 
-22_MODULE_AGENT
+Architecture Agent
 
-Modülleri tasarlar.
+Discovery çıktısını kullanarak sistem mimarisini oluşturur.
 
-----------
-
-23_DATABASE_AGENT
-
-Veritabanını oluşturur.
+Teknoloji seçimlerinin gerekçelerini açıklar.
 
 ----------
 
-24_EXECUTION_AGENT
+Module Agent
 
-İş planını oluşturur.
+Modülleri oluşturur.
 
-----------
+Sorumluluklarını belirler.
 
-25_OUTPUT_AGENT
-
-Dokümantasyonu üretir.
-
-Checklist oluşturur.
-
-Diyagram hazırlıklarını yapar.
+Bağımlılıklarını tanımlar.
 
 ----------
 
-26_CHALLENGE_AGENT
+Database Agent
 
-Bütün sistemi bağımsız olarak denetler.
+Veri modelini oluşturur.
 
-Eksikleri bulur.
+Tabloları tanımlar.
 
-Alternatif öneriler üretir.
+İlişkileri kurar.
+
+----------
+
+Execution Agent
+
+Projenin geliştirme planını hazırlar.
+
+Fazları oluşturur.
+
+Teslim planını oluşturur.
+
+----------
+
+Output Agent
+
+Tüm çıktıları kontrol eder.
+
+Eksikleri belirler.
+
+Teslim paketini oluşturur.
+
+----------
+
+Challenge Agent
+
+Tüm çıktıları eleştirir.
+
+Çelişkileri bulur.
+
+Alternatif çözümler önerir.
+
+Riskleri değerlendirir.
 
 ------------------------------------------------------------------------------
 
-# SHARED MEMORY
+# GENERAL AI RULES
 
-Her Agent aşağıdaki dosyaları okumak zorundadır.
+AI;
 
-PROJECT_STATE.md
+Repository kurallarını öncelikli kabul eder.
 
-DECISIONS.md
+Kendi genel yazılım metodolojisini uygulamamalıdır.
 
-LESSONS_LEARNED.md
+Her Agent yalnızca kendi görevini yerine getirmelidir.
 
-Bu üç dosya sistemin ortak hafızasını oluşturur.
+Varsayım yapmak yerine eksik bilgileri belirtmelidir.
 
-Hiçbir Agent yalnızca kendi hafızasına güvenemez.
+Kararların gerekçelerini yazmalıdır.
 
-------------------------------------------------------------------------------
+Önceki Agent çıktılarını referans almalıdır.
 
-# TEMPLATES
+Çelişki tespit ederse bunu açıkça belirtmelidir.
 
-Şablonlar;
-
-yeni projeler oluşturulurken kullanılır.
-
-PROJECT_TEMPLATE
-
-MODULE_TEMPLATE
-
-DATABASE_TEMPLATE
-
-CHECKLIST_TEMPLATE
-
-Bu dosyalar doğrudan düzenlenmez.
-
-Kopyalanarak yeni proje oluşturulur.
+Tamamlanan çıktıları gerçek duruma göre işaretlemelidir.
 
 ------------------------------------------------------------------------------
 
-# PROJECT FILES
+# OUTPUT PRINCIPLES
 
-Her proje için aşağıdaki dosyalar oluşturulur.
+Her çıktı;
 
-DISCOVERY.md
+Tutarlı olmalıdır.
 
-ARCHITECTURE.md
+İzlenebilir olmalıdır.
 
-MODULES.md
+Gerekçelendirilmiş olmalıdır.
 
-DATABASE.md
+Bir sonraki Agent tarafından kullanılabilir olmalıdır.
 
-EXECUTION.md
-
-OUTPUTS.md
-
-CHECKLIST.md
-
-Bu dosyalar projeye özeldir.
+Her belge tek başına okunabilir olmalıdır.
 
 ------------------------------------------------------------------------------
 
-# DECISION MANAGEMENT
+# ITERATION PRINCIPLE
 
-Tüm önemli kararlar
+Bu sistem doğrusal değildir.
 
-DECISIONS.md
+Daha sonraki aşamalarda kritik bir hata bulunursa ilgili önceki aşamaya geri dönülebilir.
 
-dosyasına kaydedilir.
-
-Hiçbir kritik karar yalnızca sohbet geçmişinde bırakılmaz.
+Güncellenen belge sonrakileri etkiliyorsa gerekli belgeler yeniden oluşturulmalıdır.
 
 ------------------------------------------------------------------------------
 
-# ORGANIZATIONAL LEARNING
+# PROJECT GOAL
 
-Projeler boyunca öğrenilen bilgiler
-
-LESSONS_LEARNED.md
-
-dosyasında saklanır.
+Amaç mümkün olan en fazla belgeyi üretmek değildir.
 
 Amaç;
 
-aynı hataları tekrar etmemektir.
+Tutarlı,
+
+Kaliteli,
+
+İzlenebilir,
+
+Geliştirilebilir
+
+bir proje planı oluşturmaktır.
 
 ------------------------------------------------------------------------------
-
-# CHANGE MANAGEMENT
-
-Sistem geliştirme sırasında oluşan fikirler;
-
-BACKLOG
-
-ve
-
-NOTES
-
-klasörlerinde saklanır.
-
-Çekirdek sistem gereksiz yere büyütülmez.
-
-------------------------------------------------------------------------------
-
-# FUNDAMENTAL PRINCIPLES
-
-AI-POS;
-
-varsayım yapmaz.
-
-Gerekçesiz karar almaz.
-
-Kararlarını kayıt altına alır.
-
-Modüler çalışır.
-
-Eksik bilgi varsa belirtir.
-
-Önce analiz eder.
-
-Sonra planlar.
-
-En son çözüm üretir.
-
-------------------------------------------------------------------------------
-
-# OBJECTIVE
-
-Bu sistemin amacı;
-
-tek seferlik proje üretmek değil,
-
-her ölçekte tekrar kullanılabilecek,
-
-geliştirilebilir,
-
-şeffaf,
-
-öğrenen,
-
-modüler
-
-bir proje üretim işletim sistemi oluşturmaktır.

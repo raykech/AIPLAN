@@ -1,245 +1,294 @@
-# DISCOVERY_OUTPUT
+# DISCOVERY
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Discovery Agent tarafından oluşturulan ilk resmi proje analizidir.
+Bu belge, projenin Discovery aşamasının çıktısını içerir.
 
-Amacı;
+Amaç;
 
-- Problemi doğru anlamak
-- Proje kapsamını belirlemek
-- İş hedeflerini netleştirmek
-- Eksik bilgileri ortaya çıkarmak
-- Mimari tasarım için sağlam temel oluşturmaktır.
+- Problemi tanımlamak
+- İş hedeflerini belirlemek
+- Gereksinimleri toplamak
+- Belirsizlikleri ortaya çıkarmak
+- Sonraki Agent'lar için güvenilir bir başlangıç noktası oluşturmaktır.
 
-Bu belge tamamlanmadan diğer Agent'lar çalışmamalıdır.
+Bu belge Discovery Agent tarafından üretilir.
 
 ------------------------------------------------------------------------------
 
 # PROJECT INFORMATION
 
-Project Name :
+## Purpose
 
-Short Description :
+Proje hakkında temel bilgileri özetler.
 
-Business Domain :
+## Instructions
 
-Project Type :
+Aşağıdaki bilgileri doldur.
 
-Requested By :
+- Proje Adı
+- Kısa Açıklama
+- Oluşturulma Tarihi
+- Hazırlayan Agent
 
-Created Date :
+## Output
 
-------------------------------------------------------------------------------
-
-# EXECUTIVE SUMMARY
-
-Projenin kısa özeti.
-
-Bu bölüm en fazla 1 sayfa olmalıdır.
-
-------------------------------------------------------------------------------
-
-# PROBLEM DEFINITION
-
-Çözülmek istenen problem.
-
-Mevcut durum.
-
-Sorunun etkileri.
-
-Neden çözülmeli?
+| Field | Value |
+|--------|-------|
+| Project Name | |
+| Description | |
+| Date | |
+| Agent | Discovery Agent |
 
 ------------------------------------------------------------------------------
 
-# PROJECT GOALS
+# BUSINESS GOALS
 
-Ana hedefler.
+## Purpose
 
-Başarı kriterleri.
+Projenin ulaşmak istediği iş hedeflerini tanımlar.
 
-Beklenen çıktılar.
+## Instructions
 
-------------------------------------------------------------------------------
+- Her hedef tek cümle olmalıdır.
+- Ölçülebilir hedefler tercih edilmelidir.
+- Teknik çözüm yazılmamalıdır.
 
-# PROJECT SCOPE
+## Output
 
-Kapsama dahil olanlar.
-
-Kapsam dışı kalanlar.
-
-------------------------------------------------------------------------------
-
-# TARGET USERS
-
-Birincil kullanıcılar.
-
-İkincil kullanıcılar.
-
-Yönetici.
-
-Operasyon.
-
-Misafir.
-
-API Kullanıcıları.
+| ID | Business Goal | Priority |
+|----|---------------|----------|
+| BG-001 | | High |
 
 ------------------------------------------------------------------------------
 
-# USER NEEDS
+# STAKEHOLDERS
 
-Her kullanıcı grubu için;
+## Purpose
 
-Beklentiler
+Projeden etkilenen kişi veya grupları tanımlar.
 
-Problemler
+## Instructions
 
-İhtiyaçlar
+Her paydaş için;
+
+- Rol
+- Beklenti
+- Etki Seviyesi
+
+belirtilmelidir.
+
+## Output
+
+| ID | Stakeholder | Role | Impact |
+|----|-------------|------|--------|
+| STK-001 | | | |
 
 ------------------------------------------------------------------------------
 
 # FUNCTIONAL REQUIREMENTS
 
-Numaralandırılmış gereksinimler.
+## Purpose
+
+Sistemin gerçekleştirmesi gereken fonksiyonları tanımlar.
+
+## Instructions
+
+- Her gereksinime benzersiz ID ver.
+- Format:
 
 FR-001
 
-FR-002
+- Gereksinimler test edilebilir olmalıdır.
+- Aynı gereksinim tekrar edilmemelidir.
 
-...
+## Output
 
-------------------------------------------------------------------------------
-
-# NON FUNCTIONAL REQUIREMENTS
-
-Performans
-
-Güvenlik
-
-Yedekleme
-
-Kullanılabilirlik
-
-Bakım
-
-Ölçeklenebilirlik
-
-Uyumluluk
+| ID | Requirement | Priority | Status |
+|----|-------------|----------|--------|
+| FR-001 | | High | Proposed |
 
 ------------------------------------------------------------------------------
 
-# BUSINESS RULES
+# NON-FUNCTIONAL REQUIREMENTS
 
-İş kuralları.
+## Purpose
 
-Yasal zorunluluklar.
+Kalite gereksinimlerini tanımlar.
 
-Operasyon kuralları.
+## Instructions
+
+ID formatı
+
+NFR-001
+
+Örnek konular
+
+- Performans
+- Güvenlik
+- Ölçeklenebilirlik
+- Kullanılabilirlik
+- Bakım kolaylığı
+
+## Output
+
+| ID | Requirement | Priority |
+|----|-------------|----------|
+| NFR-001 | | High |
+
+------------------------------------------------------------------------------
+
+# CONSTRAINTS
+
+## Purpose
+
+Projeyi sınırlayan koşulları tanımlar.
+
+## Instructions
+
+Örneğin;
+
+- Teknoloji
+- Bütçe
+- Süre
+- Regülasyon
+- Platform
+
+## Output
+
+| ID | Constraint |
+|----|------------|
+| CON-001 | |
 
 ------------------------------------------------------------------------------
 
 # ASSUMPTIONS
 
-Discovery sırasında yapılan zorunlu varsayımlar.
+## Purpose
 
-Her varsayım gerekçelendirilmelidir.
+Doğrulanmamış varsayımları listeler.
+
+## Instructions
+
+Varsayımlar;
+
+Gerçek bilgi gibi yazılmamalıdır.
+
+## Output
+
+| ID | Assumption |
+|----|------------|
+| ASM-001 | |
 
 ------------------------------------------------------------------------------
 
 # OPEN QUESTIONS
 
-Henüz cevaplanmamış sorular.
+## Purpose
 
-ID
+Yanıt bekleyen konuları listeler.
 
-Question
+## Instructions
 
-Priority
+Kritik belirsizlikler burada yer almalıdır.
 
-Blocking
+## Output
+
+| ID | Question | Priority |
+|----|----------|----------|
+| Q-001 | | High |
 
 ------------------------------------------------------------------------------
 
 # RISKS
 
-Teknik Riskler
+## Purpose
 
-İş Riskleri
+Discovery aşamasında görülen riskleri tanımlar.
 
-Operasyonel Riskler
+## Instructions
 
-Yasal Riskler
+Her risk için;
+
+- Etki
+- Olasılık
+- Öncelik
+- Azaltma önerisi
+
+belirtilmelidir.
+
+## Output
+
+| ID | Risk | Impact | Probability | Mitigation |
+|----|------|--------|-------------|------------|
+| RISK-001 | | | | |
 
 ------------------------------------------------------------------------------
 
-# EXTERNAL DEPENDENCIES
+# OUT OF SCOPE
 
-Harici servisler.
+## Purpose
 
-Entegrasyonlar.
+Bu proje kapsamında yapılmayacak işleri tanımlar.
 
-Üçüncü parti sistemler.
+## Instructions
 
-------------------------------------------------------------------------------
+Yanlış beklenti oluşmasını önlemek için açık yazılmalıdır.
 
-# SUCCESS CRITERIA
+## Output
 
-Proje hangi durumda başarılı kabul edilir?
-
-Ölçülebilir kriterler.
+| ID | Item |
+|----|------|
+| OOS-001 | |
 
 ------------------------------------------------------------------------------
 
 # DISCOVERY SUMMARY
 
-Discovery Agent'ın genel değerlendirmesi.
+## Purpose
 
-Önerilen yaklaşım.
+Discovery aşamasını kısa şekilde özetler.
 
-Önemli notlar.
+## Instructions
 
-------------------------------------------------------------------------------
+En fazla 10 madde yaz.
 
-# HANDOVER TO NEXT AGENT
+Aşağıdaki konular özetlenmelidir.
 
-Architecture Agent için aktarılacak bilgiler.
-
-Öncelikli dikkat edilmesi gereken konular.
-
-Açık sorular.
-
-Riskler.
+- Problem
+- Amaç
+- Kritik Gereksinimler
+- Riskler
+- Açık Sorular
 
 ------------------------------------------------------------------------------
 
-# QUALITY CHECK
+# TRACEABILITY CHECK
 
-☐ Problem doğru tanımlandı
+Aşağıdaki kontroller yapılmalıdır.
 
-☐ Kapsam netleşti
+✓ Tüm Functional Requirement'lar ID aldı mı?
 
-☐ Kullanıcılar belirlendi
+✓ Tüm Non Functional Requirement'lar ID aldı mı?
 
-☐ Gereksinimler yazıldı
+✓ Riskler tanımlandı mı?
 
-☐ Riskler analiz edildi
+✓ Açık Sorular yazıldı mı?
 
-☐ Açık sorular oluşturuldu
+✓ Varsayımlar belirtildi mi?
 
-☐ Sonraki Agent'a aktarım hazır
+✓ Kapsam dışı maddeler yazıldı mı?
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# DOCUMENT STATUS
 
-İyi bir Discovery çıktısı;
+| Item | Status |
+|------|--------|
+| Discovery Completed | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
 
-çözümü anlatmaz.
-
-Problemi eksiksiz tanımlar.
-
-Doğru analiz,
-
-doğru mimarinin temelidir.
+------------------------------------------------------------------------------

@@ -1,245 +1,247 @@
-# OUTPUT_PACKAGE
+# OUTPUT PACKAGE
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Output Agent tarafından oluşturulur.
+Bu belge, AI Project OS tarafından üretilen proje çıktılarının teslim
+özetidir.
 
-Amacı;
+Amaç;
 
-- Tüm Agent çıktılarının son kontrolünü yapmak
-- Dokümantasyonu düzenlemek
-- Teslim paketini hazırlamak
-- Eksik veya çelişkili bilgileri belirlemek
-- Kullanıcıya sunulacak nihai proje paketini oluşturmaktır.
+- Üretilen belgeleri listelemek
+- Belge durumlarını raporlamak
+- Teslim paketini doğrulamak
+- Eksikleri görünür hale getirmek
+- Son kalite kontrolünü desteklemektir.
 
-Bu belge proje planlama aşamasının son çıktısıdır.
+Bu belge Output Agent tarafından üretilir.
 
 ------------------------------------------------------------------------------
 
 # PROJECT INFORMATION
 
-Project Name :
+## Purpose
 
-Prepared By :
+Teslim edilen proje hakkında temel bilgileri içerir.
 
-Created Date :
+## Output
 
-------------------------------------------------------------------------------
-
-# EXECUTIVE SUMMARY
-
-Projenin kısa özeti.
-
-Projenin amacı.
-
-Beklenen faydalar.
-
-Genel mimari özeti.
-
-------------------------------------------------------------------------------
-
-# PROJECT DELIVERABLES
-
-Discovery
-
-Architecture
-
-Modules
-
-Database
-
-Execution Plan
-
-Checklist
-
-Decision Log
-
-Lessons Learned
+| Field | Value |
+|--------|-------|
+| Project Name | |
+| Date | |
+| Output Agent | Output Agent |
+| Overall Status | |
 
 ------------------------------------------------------------------------------
 
 # GENERATED DOCUMENTS
 
-Bu projede oluşturulan tüm belgeler.
+## Purpose
 
-Dosya Adı
+Gerçekten oluşturulan belgeleri listeler.
 
-Amaç
+## Instructions
 
-Durum
+Yalnızca oluşturulmuş belgeler burada yer almalıdır.
 
-Son Güncelleme
+## Output
 
-------------------------------------------------------------------------------
+| Document | Status | Notes |
+|----------|--------|-------|
+| 40_DISCOVERY.md | Generated | |
+| 41_ARCHITECTURE.md | Generated | |
 
-# GENERATED DIAGRAMS
+Status;
 
-Architecture Diagram
-
-Module Diagram
-
-ER Diagram
-
-Flow Diagram
-
-Sequence Diagram
-
-Deployment Diagram
-
-Network Diagram
-
-(Not: İhtiyaç duyulan diyagramlar oluşturulur.)
+- Generated
+- Updated
 
 ------------------------------------------------------------------------------
 
-# GENERATED CHECKLISTS
+# PENDING DOCUMENTS
 
-Discovery Checklist
+## Purpose
 
-Architecture Checklist
+Henüz oluşturulmamış belgeleri listeler.
 
-Module Checklist
+## Instructions
 
-Database Checklist
+Tahmin yapılmamalıdır.
 
-Execution Checklist
+Gerçekte üretilmeyen belgeler burada yer almalıdır.
 
-Final Review Checklist
+## Output
 
-------------------------------------------------------------------------------
-
-# DECISIONS SUMMARY
-
-Projede alınan önemli kararların özeti.
-
-Her kararın gerekçesi.
-
-Alternatifler.
+| Document | Reason |
+|----------|--------|
+| | |
 
 ------------------------------------------------------------------------------
 
-# IDENTIFIED RISKS
+# REVIEW REQUIRED
 
-Teknik Riskler
+## Purpose
 
-İş Riskleri
+Gözden geçirilmesi gereken belgeleri listeler.
 
-Operasyonel Riskler
+## Instructions
 
-Performans Riskleri
+Aşağıdaki durumlarda kullanılmalıdır.
 
-Güvenlik Riskleri
+- Çelişki
+- Eksik bilgi
+- Tutarsızlık
+- Düşük güven seviyesi
 
-------------------------------------------------------------------------------
+## Output
 
-# RECOMMENDATIONS
-
-Geliştirme önerileri.
-
-İyileştirme önerileri.
-
-Performans önerileri.
-
-Bakım önerileri.
+| Document | Reason |
+|----------|--------|
+| | |
 
 ------------------------------------------------------------------------------
 
-# KNOWN LIMITATIONS
+# BLOCKED ITEMS
 
-Henüz çözülmeyen konular.
+## Purpose
 
-Açık riskler.
+Tamamlanamayan belgeleri listeler.
 
-Varsayımlar.
+## Instructions
 
-------------------------------------------------------------------------------
+Her engel için nedeni belirtilmelidir.
 
-# PROJECT READINESS
+## Output
 
-☐ Analiz tamamlandı
-
-☐ Mimari tamamlandı
-
-☐ Modüller tamamlandı
-
-☐ Veritabanı tamamlandı
-
-☐ İş planı tamamlandı
-
-☐ Dokümantasyon tamamlandı
-
-☐ Challenge Review tamamlandı
-
-☐ Geliştirmeye hazır
+| Document | Blocking Reason |
+|----------|-----------------|
+| | |
 
 ------------------------------------------------------------------------------
 
-# DELIVERY PACKAGE
+# CONSISTENCY CHECK
 
-Teslim edilecek dosyalar.
+## Purpose
 
-Kaynak Dokümanlar
+Belgeler arası tutarlılığı değerlendirir.
 
-Diyagramlar
+## Output
 
-Checklist'ler
+| Check | Status | Notes |
+|--------|--------|-------|
+| Discovery → Architecture | ✔ | |
+| Architecture → Modules | ✔ | |
+| Modules → Database | ✔ | |
+| Database → Execution | ✔ | |
 
-Karar Kayıtları
+Status;
 
-Kurulum Notları
+✔ Pass
 
-Teknik Notlar
+⚠ Review
 
-------------------------------------------------------------------------------
-
-# FINAL HANDOVER
-
-Bu noktadan sonra proje;
-
-Yazılım Ekibine
-
-veya
-
-Kod Üreten AI'a
-
-devredilir.
+✖ Failed
 
 ------------------------------------------------------------------------------
 
-# QUALITY CHECK
+# TRACEABILITY REPORT
 
-☐ Tüm belgeler oluşturuldu
+## Purpose
 
-☐ Çelişkiler kontrol edildi
+Referans zincirini doğrular.
 
-☐ Eksik bilgiler işaretlendi
+## Instructions
 
-☐ Diyagramlar hazır
+Kontrol edilmesi gerekenler.
 
-☐ Checklist'ler hazır
+- FR Referansları
 
-☐ Teslim paketi tamamlandı
+- ADR Referansları
+
+- MOD Referansları
+
+- TBL Referansları
+
+- PHASE Referansları
+
+## Output
+
+| Reference Type | Status |
+|----------------|--------|
+| FR | ✔ |
+| ADR | ✔ |
+| MOD | ✔ |
+| TBL | ✔ |
+| PHASE | ✔ |
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# PROJECT STATUS
 
-İyi bir teslim paketi;
+## Purpose
 
-yalnızca belgeleri bir araya getirmez.
+Projenin mevcut durumunu özetler.
 
-Projenin;
+## Output
 
-eksiksiz,
+| Stage | Status |
+|--------|--------|
+| Discovery | Completed |
+| Architecture | Completed |
+| Modules | Completed |
+| Database | Completed |
+| Execution | Completed |
+| Output Package | Completed |
+| Challenge | Pending |
 
-tutarlı,
+Status;
 
-izlenebilir,
+- Completed
+- In Progress
+- Pending
+- Review Required
+- Blocked
 
-geliştirilebilir
+------------------------------------------------------------------------------
 
-ve uygulanabilir
+# DELIVERY SUMMARY
 
-olduğunu kanıtlar.
+## Purpose
+
+Teslim paketini kısa şekilde özetler.
+
+## Instructions
+
+En fazla 10 madde yaz.
+
+------------------------------------------------------------------------------
+
+# QUALITY GATE
+
+Aşağıdaki kontroller yapılmalıdır.
+
+✓ Tüm oluşturulan belgeler listelendi mi?
+
+✓ Eksik belgeler belirtildi mi?
+
+✓ Review gereken belgeler yazıldı mı?
+
+✓ Blocked durumları belirtildi mi?
+
+✓ Referans zinciri doğrulandı mı?
+
+✓ Teslim paketi güncel mi?
+
+------------------------------------------------------------------------------
+
+# DOCUMENT STATUS
+
+| Item | Status |
+|------|--------|
+| Output Package Completed | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
+
+------------------------------------------------------------------------------

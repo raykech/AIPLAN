@@ -1,293 +1,280 @@
-# ARCHITECTURE_OUTPUT
+# ARCHITECTURE
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Architecture Agent tarafından oluşturulan sistem mimarisini tanımlar.
+Bu belge, Discovery çıktılarından türetilen teknik mimariyi tanımlar.
 
-Discovery çıktısını;
+Amaç;
 
-- teknik mimariye,
-- sistem bileşenlerine,
-- katmanlara,
-- veri akışına,
-- entegrasyonlara
+- Sistem mimarisini açıklamak
+- Teknik kararları kayıt altına almak
+- Katmanları tanımlamak
+- Teknoloji seçimlerini gerekçelendirmek
+- Sonraki Agent'lar için teknik referans oluşturmaktır.
 
-dönüştürür.
-
-Bu belge tamamlanmadan Module Agent çalışmamalıdır.
+Bu belge Architecture Agent tarafından üretilir.
 
 ------------------------------------------------------------------------------
 
-# PROJECT INFORMATION
+# PROJECT OVERVIEW
 
-Project Name :
+## Purpose
 
-Architecture Type :
+Projenin teknik mimarisini kısa şekilde özetler.
 
-Prepared By :
+## Instructions
 
-Created Date :
+Aşağıdaki konuları açıklayın.
 
-------------------------------------------------------------------------------
-
-# ARCHITECTURE SUMMARY
-
-Sistemin genel mimarisi.
-
-Tercih edilen yaklaşım.
-
-Neden bu mimari seçildi?
+- Genel mimari yaklaşımı
+- Kullanılan mimari desen
+- Temel teknoloji seçimi
 
 ------------------------------------------------------------------------------
 
-# DESIGN PRINCIPLES
+# ARCHITECTURE STYLE
 
-Modülerlik
+## Purpose
 
-SOLID
+Seçilen mimari yaklaşımı açıklar.
 
-Loose Coupling
+## Instructions
 
-High Cohesion
+Örneğin;
 
-Scalability
+- Monolith
+- Modular Monolith
+- Microservice
+- Event Driven
+- Serverless
 
-Maintainability
+## Output
 
-Security First
-
-------------------------------------------------------------------------------
-
-# HIGH LEVEL ARCHITECTURE
-
-Sistem katmanları.
-
-Frontend
-
-Backend
-
-API
-
-Database
-
-Storage
-
-Authentication
-
-External Services
+| Item | Value |
+|------|-------|
+| Style | |
+| Reason | |
 
 ------------------------------------------------------------------------------
 
-# COMPONENTS
+# SYSTEM LAYERS
 
-Her bileşen için;
+## Purpose
 
-Name
+Sistem katmanlarını tanımlar.
 
-Purpose
+## Instructions
 
-Responsibilities
+Katmanlar ve sorumlulukları yazılmalıdır.
 
-Dependencies
+## Output
 
-Owner
+| Layer | Responsibility |
+|--------|----------------|
+| Presentation | |
+| Application | |
+| Domain | |
+| Infrastructure | |
+| Data | |
 
 ------------------------------------------------------------------------------
 
-# MODULE INTERACTIONS
+# ARCHITECTURE DECISION RECORDS (ADR)
 
-Modüller arası iletişim.
+## Purpose
 
-Bağımlılıklar.
+Önemli mimari kararları kayıt altına alır.
 
-Veri akışları.
+## Instructions
+
+Her karar aşağıdaki formatta yazılmalıdır.
+
+## Output
+
+| ADR ID | Decision | Reason | Discovery Reference | Expected Impact |
+|--------|----------|--------|---------------------|-----------------|
+| ADR-001 | | | FR-001 | |
+
+------------------------------------------------------------------------------
+
+# TECHNOLOGY STACK
+
+## Purpose
+
+Kullanılan teknolojileri ve gerekçelerini açıklar.
+
+## Instructions
+
+Her teknoloji için;
+
+- Amaç
+- Gerekçe
+- Alternatifler (varsa)
+
+belirtilmelidir.
+
+## Output
+
+| Technology | Purpose | Reason | Alternative |
+|------------|---------|--------|-------------|
+| | | | |
+
+------------------------------------------------------------------------------
+
+# SYSTEM COMPONENTS
+
+## Purpose
+
+Ana sistem bileşenlerini tanımlar.
+
+## Instructions
+
+Her bileşenin görevi yazılmalıdır.
+
+## Output
+
+| Component | Responsibility |
+|-----------|----------------|
+| | |
 
 ------------------------------------------------------------------------------
 
 # DATA FLOW
 
-Veri sisteme nasıl girer?
+## Purpose
 
-Nasıl işlenir?
+Sistemde verinin nasıl aktığını açıklar.
 
-Nereye kaydedilir?
+## Instructions
 
-Nasıl raporlanır?
-
-------------------------------------------------------------------------------
-
-# API STRATEGY
-
-REST
-
-GraphQL
-
-gRPC
-
-Internal API
-
-External API
-
-Versioning
+İstemci → Sunucu → Veritabanı vb. akış açıklanmalıdır.
 
 ------------------------------------------------------------------------------
 
-# SECURITY ARCHITECTURE
+# SECURITY CONSIDERATIONS
 
-Authentication
+## Purpose
 
-Authorization
+Temel güvenlik kararlarını açıklar.
 
-Encryption
+## Instructions
 
-Audit
+Örneğin;
 
-Logging
+- Authentication
+- Authorization
+- Encryption
+- Input Validation
+- Secrets Management
 
-Rate Limiting
+## Output
 
-Secrets Management
-
-------------------------------------------------------------------------------
-
-# PERFORMANCE STRATEGY
-
-Caching
-
-Queue
-
-Async Processing
-
-Load Balancing
-
-Horizontal Scaling
-
-Vertical Scaling
+| Topic | Decision | Reason |
+|-------|----------|--------|
+| | | |
 
 ------------------------------------------------------------------------------
 
-# STORAGE STRATEGY
+# PERFORMANCE CONSIDERATIONS
 
-Database
+## Purpose
 
-Object Storage
+Performans hedeflerini açıklar.
 
-File Storage
+## Instructions
 
-Cache
+Örneğin;
 
-Search Engine
+- Cache
+- Pagination
+- Lazy Loading
+- Queue
+- CDN
 
-------------------------------------------------------------------------------
+## Output
 
-# EXTERNAL INTEGRATIONS
-
-Üçüncü parti servisler.
-
-Ödeme sistemleri.
-
-Mail servisleri.
-
-SMS servisleri.
-
-Kimlik doğrulama servisleri.
+| Topic | Strategy | Reason |
+|-------|----------|--------|
+| | | |
 
 ------------------------------------------------------------------------------
 
-# TECHNOLOGY DECISIONS
+# SCALABILITY CONSIDERATIONS
 
-Seçilen teknolojiler.
+## Purpose
 
-Alternatifler.
+Büyüme stratejisini açıklar.
 
-Seçilme nedenleri.
+## Instructions
+
+Yatay ve dikey ölçeklenebilirlik değerlendirilmelidir.
 
 ------------------------------------------------------------------------------
 
 # ARCHITECTURE RISKS
 
-Teknik riskler.
+## Purpose
 
-Ölçeklenebilirlik riskleri.
+Teknik riskleri listeler.
 
-Bakım riskleri.
+## Instructions
 
-Bağımlılık riskleri.
+Her risk için;
 
-------------------------------------------------------------------------------
+- Etki
+- Olasılık
+- Çözüm önerisi
 
-# DIAGRAMS
+belirtilmelidir.
 
-Sistem Mimarisi
+## Output
 
-Katman Diyagramı
-
-Bileşen Diyagramı
-
-Veri Akış Diyagramı
-
-Dağıtım Diyagramı
-
-(Not: Diyagramlar istenirse bu başlık altında üretilir.)
+| Risk ID | Description | Impact | Mitigation |
+|---------|-------------|--------|------------|
+| AR-001 | | | |
 
 ------------------------------------------------------------------------------
 
-# NEXT AGENT HANDOVER
+# ARCHITECTURE SUMMARY
 
-Sonraki Agent :
+## Purpose
 
-MODULE_AGENT
+Mimariyi kısa şekilde özetler.
 
-Hazır Bilgiler
+## Instructions
 
-Dikkat Edilecek Noktalar
-
-Açık Sorular
-
-Riskler
-
-Öncelikler
+En fazla 10 madde yaz.
 
 ------------------------------------------------------------------------------
 
-# QUALITY CHECK
+# TRACEABILITY CHECK
 
-☐ Discovery tamamen değerlendirildi
+Aşağıdaki kontroller yapılmalıdır.
 
-☐ Mimari tanımlandı
+✓ Tüm ADR kayıtları oluşturuldu mu?
 
-☐ Katmanlar belirlendi
+✓ Discovery referansları eklendi mi?
 
-☐ Modüller tanımlandı
+✓ Teknoloji seçimleri gerekçelendirildi mi?
 
-☐ Veri akışları oluşturuldu
+✓ Katmanlar tanımlandı mı?
 
-☐ Güvenlik planlandı
+✓ Güvenlik değerlendirildi mi?
 
-☐ Performans planlandı
+✓ Performans değerlendirildi mi?
 
-☐ Entegrasyonlar belirlendi
-
-☐ Sonraki Agent'a aktarım hazır
+✓ Riskler yazıldı mı?
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# DOCUMENT STATUS
 
-İyi bir mimari;
+| Item | Status |
+|------|--------|
+| Architecture Completed | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
 
-teknoloji seçmek değildir.
-
-İş problemini,
-
-ölçeklenebilir,
-
-bakımı kolay,
-
-güvenli
-
-ve sürdürülebilir
-
-bir yapıya dönüştürmektir.
+------------------------------------------------------------------------------

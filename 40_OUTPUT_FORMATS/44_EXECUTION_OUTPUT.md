@@ -1,292 +1,226 @@
-# EXECUTION_OUTPUT
+# EXECUTION
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Execution Agent tarafından oluşturulur.
+Bu belge, projenin geliştirme planını tanımlar.
 
-Amacı;
+Amaç;
 
-- Projenin uygulanabilir geliştirme planını oluşturmak
-- Geliştirme sırasını belirlemek
-- Görevleri organize etmek
-- Bağımlılıkları yönetmek
-- Riskleri azaltmak
-- Proje sürecini kontrol edilebilir hale getirmektir.
+- Geliştirme sürecini fazlara ayırmak
+- İş sıralamasını belirlemek
+- Teknik bağımlılıkları yönetmek
+- Teslim kriterlerini oluşturmak
+- Projenin uygulanabilir yol haritasını hazırlamaktır.
 
-Bu belge geliştirme ekibinin ana çalışma planıdır.
-
-------------------------------------------------------------------------------
-
-# PROJECT INFORMATION
-
-Project Name :
-
-Prepared By :
-
-Created Date :
-
-Estimated Duration :
-
-Estimated Team Size :
+Bu belge Execution Agent tarafından üretilir.
 
 ------------------------------------------------------------------------------
 
-# EXECUTION SUMMARY
+# EXECUTION OVERVIEW
 
-Projenin genel geliştirme yaklaşımı.
+## Purpose
 
-Önemli kilometre taşları.
+Geliştirme planının genel özetini sunar.
 
-Kritik başarı faktörleri.
+## Instructions
 
-------------------------------------------------------------------------------
+Aşağıdaki bilgileri belirtin.
 
-# DEVELOPMENT STRATEGY
-
-Önerilen geliştirme modeli
-
-Incremental
-
-Iterative
-
-Agile
-
-Waterfall
-
-Hybrid
-
-Seçim gerekçesi.
+- Toplam Faz Sayısı
+- Tahmini Geliştirme Yaklaşımı
+- MVP Tanımı
+- Genel Yol Haritası
 
 ------------------------------------------------------------------------------
 
 # DEVELOPMENT PHASES
 
-Phase 1
+## Purpose
 
-Amaç
+Projeyi mantıksal geliştirme fazlarına ayırır.
 
-Teslim Edilecekler
+## Instructions
 
-Başlangıç Koşulları
+Her faz için benzersiz ID oluşturun.
 
-Tamamlanma Kriterleri
+Format
 
---------------
+PHASE-001
 
-Phase 2
+## Output
 
-...
+| Phase ID | Phase Name | Priority | Status |
+|----------|------------|----------|--------|
+| PHASE-001 | | Critical | Planned |
 
---------------
+------------------------------------------------------------------------------
 
-Phase 3
+# PHASE DETAILS
 
-...
+## Purpose
+
+Her fazın ayrıntılı açıklamasını içerir.
+
+## Output
+
+| Field | Value |
+|--------|-------|
+| Phase ID | |
+| Name | |
+| Goal | |
+| Scope | |
+| Related Modules | |
+| Estimated Complexity | Low / Medium / High |
 
 ------------------------------------------------------------------------------
 
 # TASK BREAKDOWN
 
-Her görev aşağıdaki bilgilerle tanımlanmalıdır.
+## Purpose
 
-Task ID
+Her faz içerisindeki ana görevleri listeler.
 
-Title
+## Instructions
 
-Description
+Görevler kod seviyesinde değil, iş paketi seviyesinde yazılmalıdır.
 
-Priority
+## Output
 
-Estimated Effort
+| Task ID | Description | Related Module | Status |
+|----------|-------------|----------------|--------|
+| TASK-001 | | MOD-001 | Planned |
 
-Dependencies
+------------------------------------------------------------------------------
 
-Responsible Module
+# DEPENDENCIES
 
-Status
+## Purpose
+
+Fazlar arası bağımlılıkları tanımlar.
+
+## Output
+
+| Phase | Depends On | Reason |
+|--------|------------|--------|
+| PHASE-002 | PHASE-001 | |
 
 ------------------------------------------------------------------------------
 
 # MILESTONES
 
-Milestone
+## Purpose
 
-Description
+Projedeki önemli kilometre taşlarını belirler.
 
-Expected Date
+## Instructions
 
-Success Criteria
+Örnekler;
 
-------------------------------------------------------------------------------
+- İlk çalışan Backend
+- İlk çalışan Frontend
+- İlk uçtan uca akış
+- MVP Tamamlandı
+- Beta Hazır
+- Yayına Hazır
 
-# MODULE EXECUTION ORDER
+## Output
 
-Geliştirme sırası.
-
-Hangi modül önce?
-
-Hangisi paralel geliştirilebilir?
-
-Hangisi beklemeli?
-
-------------------------------------------------------------------------------
-
-# DEPENDENCY MAP
-
-Görev bağımlılıkları.
-
-Modül bağımlılıkları.
-
-Kritik yol analizi.
+| Milestone | Related Phase | Success Criteria |
+|------------|---------------|------------------|
+| | | |
 
 ------------------------------------------------------------------------------
 
-# RESOURCE PLANNING
+# DELIVERY CRITERIA
 
-Developer
+## Purpose
 
-Backend
+Her fazın tamamlanma kriterlerini açıklar.
 
-Frontend
+## Output
 
-Database
-
-DevOps
-
-QA
-
-AI Agent
-
-------------------------------------------------------------------------------
-
-# TEST STRATEGY
-
-Unit Test
-
-Integration Test
-
-System Test
-
-Acceptance Test
-
-Regression Test
-
-------------------------------------------------------------------------------
-
-# DEPLOYMENT PLAN
-
-Development
-
-Test
-
-Staging
-
-Production
-
-Rollback Strategy
+| Phase | Completion Criteria |
+|--------|---------------------|
+| PHASE-001 | |
 
 ------------------------------------------------------------------------------
 
 # RISK MANAGEMENT
 
-Teknik Riskler
+## Purpose
 
-Operasyonel Riskler
+Geliştirme sürecindeki riskleri açıklar.
 
-İnsan Kaynağı Riskleri
+## Instructions
 
-Zamanlama Riskleri
+Her risk için;
 
-Bağımlılık Riskleri
+- Etki
+- Olasılık
+- Azaltma Planı
 
-Çözüm Planları
+belirtilmelidir.
 
-------------------------------------------------------------------------------
+## Output
 
-# MONITORING
-
-İlerleme Takibi
-
-Tamamlanma Oranı
-
-Gecikmeler
-
-Blokajlar
-
-Kalite Ölçümleri
+| Risk ID | Description | Impact | Mitigation |
+|----------|-------------|--------|------------|
+| EXR-001 | | | |
 
 ------------------------------------------------------------------------------
 
-# DELIVERABLES
+# TRACEABILITY
 
-Bu faz sonunda teslim edilecekler.
+## Purpose
 
-Kod
+Geliştirme planının kaynaklarını gösterir.
 
-Dokümantasyon
+## Output
 
-Veritabanı
-
-API
-
-Testler
-
-Kurulum Dosyaları
+| Phase | Modules | Functional Requirements |
+|--------|----------|-------------------------|
+| PHASE-001 | MOD-001 | FR-001 |
 
 ------------------------------------------------------------------------------
 
-# NEXT AGENT HANDOVER
+# EXECUTION SUMMARY
 
-Next Agent :
+## Purpose
 
-OUTPUT_AGENT
-
-Hazır Bilgiler
-
-Teslim Edilecek Dokümanlar
-
-Açık Riskler
-
-Eksik Konular
+Geliştirme planını en fazla 10 madde ile özetler.
 
 ------------------------------------------------------------------------------
 
-# QUALITY CHECK
+# TRACEABILITY CHECK
 
-☐ Geliştirme sırası oluşturuldu
+Aşağıdaki kontroller yapılmalıdır.
 
-☐ Görevler tanımlandı
+✓ Tüm fazlar ID aldı mı?
 
-☐ Bağımlılıklar belirlendi
+✓ Fazlar doğru sırada mı?
 
-☐ Kilometre taşları oluşturuldu
+✓ Modül referansları yazıldı mı?
 
-☐ Risk analizi tamamlandı
+✓ Functional Requirement referansları yazıldı mı?
 
-☐ Test planı hazırlandı
+✓ Bağımlılıklar tanımlandı mı?
 
-☐ Deployment planı oluşturuldu
+✓ Milestone'lar oluşturuldu mu?
 
-☐ Sonraki Agent'a aktarım hazır
+✓ Tamamlanma kriterleri yazıldı mı?
+
+✓ Riskler değerlendirildi mi?
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# DOCUMENT STATUS
 
-İyi bir execution planı;
+| Item | Status |
+|------|--------|
+| Execution Completed | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
 
-yalnızca görev listesi değildir.
-
-Doğru sırada,
-
-ölçülebilir,
-
-izlenebilir,
-
-riskleri yönetilebilir
-
-ve uygulanabilir
-
-bir geliştirme yol haritasıdır.
+------------------------------------------------------------------------------

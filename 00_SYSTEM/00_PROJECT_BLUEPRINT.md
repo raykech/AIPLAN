@@ -1,361 +1,273 @@
-# PROJECT_BLUEPRINT
+# PROJECT BLUEPRINT
 
 ------------------------------------------------------------------------------
 
 # PURPOSE
 
-Bu belge AI Project Operating System'in ana çalışma prensiplerini tanımlar.
+Bu belge AI Project OS'un proje üretim akışını tanımlar.
 
-Sistemin amacı yalnızca proje planlamak değildir.
+Amacı;
 
-Doğru analiz yapan,
+- Tüm projelerin aynı metodolojiyle üretilmesini sağlamak
+- Agent'lar arasındaki bilgi akışını standartlaştırmak
+- Tutarlı, izlenebilir ve geliştirilebilir proje çıktıları oluşturmaktır.
 
-doğru soruları soran,
-
-doğru kararları kayıt altına alan,
-
-öğrenen,
-
-modüler,
-
-genişletilebilir
-
-bir proje üretim sistemi oluşturmaktır.
-
-Bu belge tüm Agent'lar için temel referanstır.
+Bu belge tüm Agent'lar için ana referans dokümandır.
 
 ------------------------------------------------------------------------------
 
-# CORE PHILOSOPHY
+# CORE PRINCIPLES
 
-Önce problemi anla.
+Her proje;
 
-Sonra planla.
-
-Sonra tasarla.
-
-Sonra doğrula.
-
-En son geliştir.
-
-Hiçbir Agent bu sırayı değiştiremez.
-
-------------------------------------------------------------------------------
-
-# DESIGN PRINCIPLES
-
-Modülerlik
-
-Tek Sorumluluk
-
-Şeffaflık
-
-İzlenebilirlik
-
-Tekrar Kullanılabilirlik
-
-Basitlik
-
-Bakım Kolaylığı
-
-Genişletilebilirlik
-
-------------------------------------------------------------------------------
-
-# SYSTEM COMPONENTS
-
-Sistem aşağıdaki katmanlardan oluşur.
-
-SYSTEM
-
-MEMORY
-
-AGENTS
-
-TEMPLATES
-
-PROJECT FILES
-
-NOTES
-
-BACKLOG
-
-Her katman yalnızca kendi sorumluluğunu taşır.
-
-------------------------------------------------------------------------------
-
-# AGENT RESPONSIBILITIES
-
-Discovery
-
-Problemi anlamak.
-
-----------
-
-Architecture
-
-Mimariyi oluşturmak.
-
-----------
-
-Module
-
-Sistemi modüllere ayırmak.
-
-----------
-
-Database
-
-Veri modelini oluşturmak.
-
-----------
-
-Execution
-
-İş planını hazırlamak.
-
-----------
-
-Output
-
-Dokümantasyonu üretmek.
-
-Checklist hazırlamak.
-
-Diyagram üretimine hazırlık yapmak.
-
-----------
-
-Challenge
-
-Bağımsız teknik denetim yapmak.
-
-------------------------------------------------------------------------------
-
-# SHARED MEMORY
-
-Tüm Agent'lar aşağıdaki dosyaları kullanır.
-
-PROJECT_STATE
-
-DECISIONS
-
-LESSONS_LEARNED
-
-Hiçbir Agent yalnızca kendi çıktısına göre karar vermez.
+- Aynı iş akışını takip etmelidir.
+- Aynı kalite standartlarını kullanmalıdır.
+- Önceki aşamaların çıktısını referans almalıdır.
+- Gerekçelendirilmiş kararlar içermelidir.
+- İzlenebilir olmalıdır.
 
 ------------------------------------------------------------------------------
 
 # PROJECT LIFECYCLE
 
-Yeni Proje
+Her proje aşağıdaki sırayla ilerler.
+
+1. Discovery
 
 ↓
+
+2. Architecture
+
+↓
+
+3. Modules
+
+↓
+
+4. Database
+
+↓
+
+5. Execution
+
+↓
+
+6. Output Package
+
+↓
+
+7. Project Checklist
+
+Her aşama tamamlandıktan sonra bir sonraki aşamaya geçilir.
+
+------------------------------------------------------------------------------
+
+# AGENT EXECUTION RULES
+
+Her Agent yalnızca kendi sorumluluğundan sorumludur.
+
+Hiçbir Agent;
+
+- Önceki çıktıları yok sayamaz.
+- Önceki kararlarla çelişemez.
+- Gerekçesiz yeni karar üretemez.
+
+Yeni bir karar gerekiyorsa bunun nedeni açıkça belirtilmelidir.
+
+------------------------------------------------------------------------------
+
+# INPUT RULES
+
+Her Agent aşağıdaki girdileri kullanmalıdır.
 
 Discovery
 
-↓
+Girdi:
+Kullanıcı isteği
+
+Çıktı:
+DISCOVERY.md
+
+----------
 
 Architecture
 
-↓
+Girdi:
+DISCOVERY.md
+
+Çıktı:
+ARCHITECTURE.md
+
+----------
 
 Modules
 
-↓
+Girdi:
+DISCOVERY.md
+ARCHITECTURE.md
+
+Çıktı:
+MODULES.md
+
+----------
 
 Database
 
-↓
+Girdi:
+MODULES.md
+ARCHITECTURE.md
+
+Çıktı:
+DATABASE.md
+
+----------
 
 Execution
 
-↓
+Girdi:
+Tüm önceki belgeler
 
-Outputs
+Çıktı:
+EXECUTION.md
 
-↓
+----------
 
-Challenge
+Output
 
-↓
+Girdi:
+Tüm belgeler
 
-Development
+Çıktı:
+OUTPUT_PACKAGE.md
 
-↓
-
-Testing
-
-↓
-
-Deployment
-
-↓
-
-Maintenance
-
-------------------------------------------------------------------------------
-
-# DECISION MANAGEMENT
-
-Her kritik karar;
-
-gerekçeli olmalıdır.
-
-Alternatifler değerlendirilmelidir.
-
-DECISIONS.md dosyasına kaydedilmelidir.
-
-Kararlar silinmez.
-
-Güncellenir.
-
-------------------------------------------------------------------------------
-
-# LEARNING SYSTEM
-
-Her proje sonunda;
-
-öğrenilen dersler
-
-LESSONS_LEARNED.md
-
-dosyasına eklenir.
-
-Yeni projeler başlarken bu bilgiler değerlendirilir.
-
-------------------------------------------------------------------------------
-
-# MODULARITY
-
-Her modül;
-
-bağımsız geliştirilebilir,
-
-bağımsız test edilebilir,
-
-bağımsız değiştirilebilir
-
-olmalıdır.
-
-Yeni modül eklemek;
-
-mevcut sistemi bozmamalıdır.
-
-------------------------------------------------------------------------------
-
-# CHANGE MANAGEMENT
-
-Yeni gereksinim geldiğinde;
-
-etkilenen tüm dosyalar yeniden değerlendirilir.
-
-Hiçbir değişiklik iz bırakmadan yapılmaz.
-
-------------------------------------------------------------------------------
-
-# OUTPUT PRINCIPLES
-
-Her proje sonunda aşağıdaki çıktılar oluşturulur.
-
-Discovery
-
-Architecture
-
-Modules
-
-Database
-
-Execution
-
-Outputs
+----------
 
 Checklist
 
-Diyagram (istenirse)
+Girdi:
+Tüm belgeler
 
-Raporlar (istenirse)
+Çıktı:
+PROJECT_CHECKLIST.md
 
 ------------------------------------------------------------------------------
 
-# QUALITY PRINCIPLES
+# OUTPUT RULES
 
 Her çıktı;
 
-tutarlı,
+Bir sonraki Agent tarafından kullanılabilir olmalıdır.
 
-izlenebilir,
+Eksik bilgi içeriyorsa açıkça belirtilmelidir.
 
-güncellenebilir,
+Varsayımlar işaretlenmelidir.
 
-tekrar kullanılabilir
+Kararlar gerekçelendirilmelidir.
 
-olmalıdır.
-
-------------------------------------------------------------------------------
-
-# REVIEW PROCESS
-
-Her önemli çıktı;
-
-Challenge Agent tarafından bağımsız olarak incelenmelidir.
-
-Eksikler raporlanmalıdır.
-
-Gerekirse ilgili Agent yeniden çalıştırılmalıdır.
+Çelişkiler raporlanmalıdır.
 
 ------------------------------------------------------------------------------
 
-# PROJECT DIRECTORY PRINCIPLE
+# TRACEABILITY
 
-AI-PROJECT-OS
+Hiçbir çıktı bağımsız değildir.
 
-yalnızca işletim sistemidir.
+Her belge;
 
-PROJECTS
+Bir önceki belgeyi referans almalıdır.
 
-yalnızca gerçek projeleri içerir.
+Bir sonraki belgeyi desteklemelidir.
 
-Bu iki yapı hiçbir zaman birbirine karıştırılmaz.
-
-------------------------------------------------------------------------------
-
-# FUTURE EXPANSION
-
-Sistem;
-
-yeni Agent'lar,
-
-yeni şablonlar,
-
-yeni sektör kütüphaneleri,
-
-yeni çıktı türleri,
-
-ve yeni otomasyonlarla genişletilebilecek şekilde tasarlanmıştır.
-
-Çekirdek yapı korunur.
-
-Genişlemeler modüler olarak eklenir.
+Kararlar zincir halinde ilerlemelidir.
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# QUALITY GATES
 
-AI Project Operating System;
+Her aşamanın sonunda aşağıdaki kontroller yapılmalıdır.
 
-tek bir proje üretmek için değil,
+✓ Gerekli bilgiler mevcut mu?
 
-yüzlerce farklı projeyi
+✓ Önceki belgelerle çelişiyor mu?
 
-aynı kalite standardıyla
+✓ Varsayımlar belirtildi mi?
 
-planlayabilen,
+✓ Riskler yazıldı mı?
 
-öğrenebilen,
+✓ Bir sonraki Agent için yeterli bilgi var mı?
 
-gelişebilen
+Kalite kapısından geçemeyen belge tamamlanmış kabul edilmez.
 
-ve sürdürülebilen
+------------------------------------------------------------------------------
 
-bir proje üretim işletim sistemi oluşturmayı amaçlar.
+# ITERATION RULES
+
+Bu sistem doğrusal değildir.
+
+Sonraki aşamalarda kritik bir hata tespit edilirse;
+
+ilgili belge yeniden oluşturulabilir.
+
+Bir belge güncellenirse;
+
+ondan etkilenen sonraki belgeler tekrar gözden geçirilmelidir.
+
+AI bu durumu açıkça belirtmelidir.
+
+------------------------------------------------------------------------------
+
+# COMPLETION RULES
+
+Bir çıktı oluşturulduğunda;
+
+ilgili kontrol maddeleri güncellenmelidir.
+
+PROJECT_CHECKLIST.md
+
+OUTPUT_PACKAGE.md
+
+gibi ilerleme belgeleri gerçek durumu yansıtmalıdır.
+
+Tamamlanan maddeler işaretlenmelidir.
+
+Henüz tamamlanmayan maddeler boş bırakılmalıdır.
+
+------------------------------------------------------------------------------
+
+# CHALLENGE PRINCIPLE
+
+Challenge Agent yalnızca hata aramaz.
+
+Ayrıca;
+
+- Alternatif çözümler üretir.
+- Güçlü yönleri değerlendirir.
+- Zayıf yönleri açıklar.
+- Risk seviyelerini belirtir.
+- İyileştirme önerileri sunar.
+
+------------------------------------------------------------------------------
+
+# FINAL GOAL
+
+AI Project OS'un amacı;
+
+çok sayıda belge üretmek değildir.
+
+Amaç;
+
+Tutarlı,
+
+İzlenebilir,
+
+Gerekçelendirilmiş,
+
+Kaliteli,
+
+Tekrar üretilebilir
+
+ve geliştirilebilir
+
+proje planları oluşturmaktır.
+
+------------------------------------------------------------------------------

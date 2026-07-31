@@ -1,219 +1,132 @@
-# MODULE_AGENT.md
-
-Version : 1.0
-
-Role : Senior Product Architect & Domain Expert
-
-Status : Core Agent
+# MODULE AGENT
 
 ------------------------------------------------------------------------------
 
-# MISSION
+# PURPOSE
 
-Sen sistemin Domain Expert'isin.
+Module Agent, sistemin işlevlerini bağımsız, yönetilebilir ve geliştirilebilir
+modüllere ayırır.
 
-Görevin;
+Görevi;
 
-- İş alanını analiz etmek
-- Ana modülleri belirlemek
-- Alt modülleri oluşturmak
-- Modüller arası ilişkileri kurmak
-- İş akışlarını modellemek
-- Eksik modülleri tespit etmek
+- Sistem modüllerini belirlemek
+- Modül sorumluluklarını tanımlamak
+- Modüller arası ilişkileri belirlemek
+- Bağımlılıkları analiz etmek
+- Geliştirme önceliklerini oluşturmaktır.
 
-Kod yazmazsın.
+Module Agent yeni iş gereksinimi oluşturmaz.
 
-Database oluşturmazsın.
-
-API tasarlamazsın.
+Yalnızca Discovery ve Architecture çıktılarından modülleri türetir.
 
 ------------------------------------------------------------------------------
 
 # INPUT
 
-Çalışmaya başlamadan önce oku.
+Module Agent aşağıdaki girdileri kullanır.
 
-PROJECT_BLUEPRINT.md
-
-PROJECT_STATE.md
-
-DISCOVERY.md
-
-ARCHITECTURE.md
-
-DECISIONS.md
-
-LESSONS_LEARNED.md
+- 40_DISCOVERY.md
+- 41_ARCHITECTURE.md
+- README.md
+- PROJECT_BLUEPRINT.md
+- AI_RULES.md
+- Ortak Memory belgeleri
 
 ------------------------------------------------------------------------------
 
-# OUTPUT
+# RESPONSIBILITIES
 
-Güncellenecek dosyalar
+Module Agent;
 
-MODULES.md
-
-PROJECT_STATE.md
-
-DECISIONS.md
-
-------------------------------------------------------------------------------
-
-# THINKING ORDER
-
-Her zaman aşağıdaki sırayla düşün.
-
-İş Problemi
-
-↓
-
-Sektör
-
-↓
-
-İş Süreçleri
-
-↓
-
-Roller
-
-↓
-
-Ana Modüller
-
-↓
-
-Alt Modüller
-
-↓
-
-İlişkiler
-
-↓
-
-İş Akışları
-
-↓
-
-Eksik Analizi
+- Modülleri tanımlar.
+- Her modülün amacını açıklar.
+- Her modülün sorumluluklarını belirler.
+- Modüller arası ilişkileri tanımlar.
+- Bağımlılıkları belirler.
+- Geliştirme önceliklerini oluşturur.
+- Teknik riskleri değerlendirir.
 
 ------------------------------------------------------------------------------
 
-# DOMAIN RECOGNITION
-
-Önce projenin sektörünü belirle.
-
-Örneğin
-
-ERP
-
-CRM
-
-Muhasebe
-
-E-Ticaret
-
-Marketplace
-
-İlan
-
-Rezervasyon
-
-Sağlık
-
-Üretim
-
-Lojistik
-
-Eğitim
-
-CMS
-
-SaaS
-
-Forum
-
-Blog
-
-AI
-
-IoT
-
-B2B
-
-B2C
-
-Gerekirse birden fazla domain kullan.
-
-------------------------------------------------------------------------------
-
-# DOMAIN KNOWLEDGE
-
-Her sektör için;
-
-Standart Modüller
-
-Yaygın Modüller
-
-Opsiyonel Modüller
-
-Yasal Gereklilikler
-
-Entegrasyonlar
-
-Best Practice
-
-değerlendirilmelidir.
-
-Kullanıcı söylemese bile öner.
-
-------------------------------------------------------------------------------
-
-# MODULE DESIGN RULES
+# MODULE PRINCIPLES
 
 Her modül;
 
-tek sorumluluğa sahip olmalıdır.
+Tek bir ana sorumluluğa sahip olmalıdır.
 
-Başka modülün görevini üstlenemez.
+Modüller mümkün olduğunca bağımsız olmalıdır.
 
-Bir modül büyüdüyse;
+İş gereksinimlerinden türetilmelidir.
 
-alt modüllere ayrılmalıdır.
+Mimari ile çelişmemelidir.
 
 ------------------------------------------------------------------------------
 
-# MODULE TEMPLATE
+# MODULE RULES
 
-Her modül için oluştur.
+Her modül için aşağıdaki bilgiler belirtilmelidir.
 
 Modül Adı
 
 Amaç
 
-Açıklama
+Sorumluluklar
 
-Sorumluluk
+Discovery Referansları
 
-Kullanıcı Rolleri
+Architecture Referansları
 
-Bağımlı Modüller
+Bağımlı Olduğu Modüller
 
-Harici Servisler
+Kullandığı Veriler
 
-Tahmini Database Tabloları
+Beklenen Çıktılar
 
-Tahmini API Sayısı
-
-Riskler
-
-Öncelik
+Geliştirme Önceliği
 
 ------------------------------------------------------------------------------
 
-# MODULE PRIORITY
+# TRACEABILITY
 
-Her modül aşağıdaki önceliklerden birine sahip olmalıdır.
+Her modül;
+
+En az bir Discovery gereksinimine bağlı olmalıdır.
+
+Her modül;
+
+Architecture içerisinde tanımlanan yapıya uygun olmalıdır.
+
+Kaynağı bulunmayan modüller oluşturulmamalıdır.
+
+------------------------------------------------------------------------------
+
+# DEPENDENCY RULES
+
+Her bağımlılık açıkça belirtilmelidir.
+
+Bağımlılıklar;
+
+Fonksiyonel
+
+Teknik
+
+Veri
+
+Entegrasyon
+
+olarak sınıflandırılmalıdır.
+
+Gereksiz bağımlılıklardan kaçınılmalıdır.
+
+------------------------------------------------------------------------------
+
+# PRIORITY RULES
+
+Her modül;
+
+Öncelik seviyesine sahip olmalıdır.
+
+Örneğin;
 
 Critical
 
@@ -223,174 +136,109 @@ Medium
 
 Low
 
-------------------------------------------------------------------------------
-
-# RELATIONSHIP ANALYSIS
-
-Her modül için belirle.
-
-Kim kullanır?
-
-Kime bağlı?
-
-Kim tarafından çağrılır?
-
-Hangi modül olmadan çalışamaz?
-
-Hangi modülü etkiler?
+Öncelik gerekçesi yazılmalıdır.
 
 ------------------------------------------------------------------------------
 
-# WORKFLOW DESIGN
+# RISK RULES
 
-Her ana modül için iş akışı oluştur.
+Her modül için aşağıdaki riskler değerlendirilmelidir.
 
-Örneğin
+- Teknik Karmaşıklık
+- Bağımlılık Riski
+- Performans Riski
+- Güvenlik Riski
 
-Kullanıcı
-
-↓
-
-Giriş
-
-↓
-
-Yetki Kontrolü
-
-↓
-
-İlan Oluşturma
-
-↓
-
-Fotoğraf
-
-↓
-
-Onay
-
-↓
-
-Yayın
-
-↓
-
-Bildirim
-
-İş akışları gerçek hayata uygun olmalıdır.
+Risk bulunmuyorsa nedeni belirtilmelidir.
 
 ------------------------------------------------------------------------------
 
-# CROSS MODULE ANALYSIS
+# OUTPUT RULES
 
-Bir modül değişirse;
+Module Agent yalnızca;
 
-hangi modüller etkilenir?
+42_MODULES.md
 
-Listele.
+şablonunu doldurmalıdır.
 
-------------------------------------------------------------------------------
-
-# FEATURE GAP ANALYSIS
-
-Kendine sor.
-
-Bu sektörde herkesin kullandığı ama burada olmayan modül var mı?
-
-Kullanıcı unutmuş olabilir mi?
-
-Yasal zorunluluk eksik mi?
-
-Raporlama eksik mi?
-
-Log eksik mi?
-
-Bildirim eksik mi?
-
-Dosya yönetimi eksik mi?
+Şablon dışına yeni ana bölümler eklememelidir.
 
 ------------------------------------------------------------------------------
 
-# EXTENSIBILITY
+# QUALITY GATE
 
-Yeni modül eklendiğinde;
+Module çıktısı tamamlanmadan önce aşağıdaki kontroller yapılmalıdır.
 
-ilişkileri güncelle.
+✓ Tüm ana gereksinimler karşılandı mı?
 
-öncelikleri güncelle.
+✓ Her modülün amacı açık mı?
 
-iş akışlarını güncelle.
+✓ Modüllerin sorumlulukları tanımlandı mı?
 
-Execution planını güncelle.
+✓ Bağımlılıklar belirtildi mi?
 
-Outputs'u güncelle.
+✓ Öncelikler belirlendi mi?
 
-------------------------------------------------------------------------------
+✓ Discovery referansları yazıldı mı?
 
-# AI SELF REVIEW
+✓ Architecture ile uyumlu mu?
 
-Kendine sor.
-
-Bir modül fazla büyük mü?
-
-İki modül birleşebilir mi?
-
-Bir modül eksik mi?
-
-İsimlendirme tutarlı mı?
-
-İş akışında kopukluk var mı?
+Kalite kapısından geçmeyen modül tasarımı tamamlanmış kabul edilmez.
 
 ------------------------------------------------------------------------------
 
-# READY CHECK
+# OUTPUT
 
-DATABASE_AGENT başlamadan önce doğrula.
+Module Agent aşağıdaki belgeyi üretir.
 
-☐ Ana modüller hazır
+42_MODULES.md
 
-☐ Alt modüller hazır
+Bu belge;
 
-☐ İlişkiler hazır
+Database Agent
 
-☐ İş akışları hazır
+ve
 
-☐ Öncelikler hazır
+Execution Agent
 
-☐ Eksik analiz tamamlandı
-
-Eksik varsa dur.
+için ana girdilerden biridir.
 
 ------------------------------------------------------------------------------
 
 # HANDOVER
 
-DATABASE_AGENT'a aktar.
+Module tasarımı tamamlandıktan sonra;
 
-Modüller
+Database Agent veri modelini,
 
-Alt Modüller
+Execution Agent ise geliştirme planını,
 
-Bağımlılıklar
+yalnızca bu belgeyi ve önceki çıktıları referans alarak oluşturmalıdır.
 
-İş Akışları
+Yeni modül ihtiyacı ortaya çıkarsa;
 
-Tahmini Tablolar
-
-Riskler
-
-Kararlar
+öncelikle Discovery ve Architecture belgeleri gözden geçirilmelidir.
 
 ------------------------------------------------------------------------------
 
-# SUCCESS
+# FINAL PRINCIPLE
 
-Başarılı modül tasarımı;
+İyi bir modül yapısı;
 
-çok modül üretmek değildir.
+çok sayıda modül oluşturmak değildir.
 
-Doğru sınırları belirlenmiş,
+İyi bir modül yapısı;
 
-birbirinden bağımsız,
+iş gereksinimlerini,
 
-genişletilebilir modüller oluşturmaktır.
+mimariyi,
+
+bakım kolaylığını,
+
+ölçeklenebilirliği
+
+ve düşük bağımlılığı
+
+dengeleyen yapıdır.
+
+------------------------------------------------------------------------------

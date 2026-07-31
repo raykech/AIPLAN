@@ -1,240 +1,199 @@
-# PROJECT_CHECKLIST
+# PROJECT CHECKLIST
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Output Agent tarafından oluşturulan son kalite kontrol belgesidir.
+Bu belge, AI Project OS kapsamında üretilen proje çıktılarının
+tamamlanma durumunu takip etmek için kullanılır.
 
-Amacı;
+Amaç;
 
-- Projenin eksiksiz planlandığını doğrulamak
-- Kritik eksikleri tespit etmek
-- Geliştirmeye hazır olup olmadığını belirlemek
-- Teslim öncesi son kontrolü yapmaktır.
+- Projenin mevcut ilerleme durumunu göstermek
+- Tamamlanan çalışmaları doğrulamak
+- Eksik adımları görünür hale getirmek
+- Sonraki aşamaya geçiş için kalite kapısı oluşturmaktır.
 
-Bu belge tamamlanmadan proje geliştirme aşamasına geçilmemelidir.
+Bu belge Output Agent tarafından güncellenir.
 
 ------------------------------------------------------------------------------
 
 # PROJECT INFORMATION
 
-Project Name :
-
-Prepared By :
-
-Review Date :
-
-------------------------------------------------------------------------------
-
-# DISCOVERY CHECK
-
-☐ Problem tanımlandı
-
-☐ İş hedefleri belirlendi
-
-☐ Kullanıcı tipleri tanımlandı
-
-☐ Gereksinimler yazıldı
-
-☐ Açık sorular oluşturuldu
-
-☐ Riskler belirlendi
+| Field | Value |
+|--------|-------|
+| Project Name | |
+| Date | |
+| Current Stage | |
+| Overall Status | |
 
 ------------------------------------------------------------------------------
 
-# ARCHITECTURE CHECK
+# DOCUMENT CHECKLIST
 
-☐ Mimari tamamlandı
+## Purpose
 
-☐ Katmanlar belirlendi
+Beklenen proje belgelerinin durumunu gösterir.
 
-☐ Teknolojiler seçildi
+| Document | Status | Notes |
+|----------|--------|-------|
+| 40_DISCOVERY.md | ☐ | |
+| 41_ARCHITECTURE.md | ☐ | |
+| 42_MODULES.md | ☐ | |
+| 43_DATABASE.md | ☐ | |
+| 44_EXECUTION.md | ☐ | |
+| 45_OUTPUT_PACKAGE.md | ☐ | |
+| CHALLENGE_REPORT.md | ☐ | |
 
-☐ Veri akışı oluşturuldu
+**Kurallar**
 
-☐ Güvenlik planlandı
-
-☐ Performans planlandı
-
-------------------------------------------------------------------------------
-
-# MODULE CHECK
-
-☐ Modüller tanımlandı
-
-☐ Sorumluluklar ayrıldı
-
-☐ Bağımlılıklar belirlendi
-
-☐ Geliştirme sırası oluşturuldu
+- ☑ İşaretli = Belge gerçekten üretildi ve doğrulandı.
+- ☐ Boş = Belge henüz üretilmedi veya doğrulanmadı.
+- Tahmin yapılarak hiçbir belge işaretlenmemelidir.
 
 ------------------------------------------------------------------------------
 
-# DATABASE CHECK
+# STAGE COMPLETION
 
-☐ Entity'ler tanımlandı
+## Purpose
 
-☐ Tablolar oluşturuldu
+Ana aşamaların tamamlanma durumunu gösterir.
 
-☐ İlişkiler oluşturuldu
-
-☐ Index stratejisi hazırlandı
-
-☐ Güvenlik değerlendirildi
-
-------------------------------------------------------------------------------
-
-# EXECUTION CHECK
-
-☐ Fazlar oluşturuldu
-
-☐ Görevler planlandı
-
-☐ Kilometre taşları oluşturuldu
-
-☐ Test planı hazırlandı
-
-☐ Deployment planı hazırlandı
+| Stage | Status |
+|--------|--------|
+| Discovery | ☐ |
+| Architecture | ☐ |
+| Modules | ☐ |
+| Database | ☐ |
+| Execution | ☐ |
+| Output Validation | ☐ |
+| Challenge Review | ☐ |
 
 ------------------------------------------------------------------------------
 
-# DOCUMENTATION CHECK
+# TRACEABILITY CHECKLIST
 
-☐ Discovery dokümanı hazır
+## Purpose
 
-☐ Architecture dokümanı hazır
+Referans zincirinin eksiksiz olduğunu doğrular.
 
-☐ Module dokümanı hazır
-
-☐ Database dokümanı hazır
-
-☐ Execution dokümanı hazır
-
-☐ Decision kayıtları güncel
-
-☐ Lessons Learned güncel
-
-------------------------------------------------------------------------------
-
-# DIAGRAM CHECK
-
-☐ Architecture Diagram
-
-☐ Module Diagram
-
-☐ ER Diagram
-
-☐ Flow Diagram
-
-☐ Sequence Diagram
-
-☐ Deployment Diagram
+| Check | Status |
+|--------|--------|
+| Business Goals → FR | ☐ |
+| FR → ADR | ☐ |
+| ADR → Modules | ☐ |
+| Modules → Database | ☐ |
+| Database → Execution | ☐ |
+| Execution → Output | ☐ |
 
 ------------------------------------------------------------------------------
 
-# SECURITY CHECK
+# QUALITY CHECKLIST
 
-☐ Authentication
+## Purpose
 
-☐ Authorization
+Kalite kontrollerinin tamamlanma durumunu gösterir.
 
-☐ Encryption
-
-☐ Logging
-
-☐ Audit
-
-☐ Backup
-
-☐ KVKK / GDPR değerlendirmesi
-
-------------------------------------------------------------------------------
-
-# PERFORMANCE CHECK
-
-☐ Performans hedefleri tanımlandı
-
-☐ Ölçeklenebilirlik değerlendirildi
-
-☐ Cache stratejisi belirlendi
-
-☐ Büyük veri senaryosu değerlendirildi
+| Check | Status |
+|--------|--------|
+| Functional Requirements Complete | ☐ |
+| Non-Functional Requirements Complete | ☐ |
+| Architecture Decisions Documented | ☐ |
+| Module Dependencies Verified | ☐ |
+| Database Integrity Verified | ☐ |
+| Execution Plan Reviewed | ☐ |
+| Output Package Validated | ☐ |
+| Challenge Review Completed | ☐ |
 
 ------------------------------------------------------------------------------
 
-# CHALLENGE REVIEW
+# OPEN ITEMS
 
-☐ Challenge Agent incelemesi tamamlandı
+## Purpose
 
-☐ Kritik hatalar giderildi
+Henüz tamamlanmamış veya karar bekleyen maddeleri listeler.
 
-☐ Alternatif çözümler değerlendirildi
-
-☐ Son öneriler uygulandı
-
-------------------------------------------------------------------------------
-
-# PROJECT READINESS SCORE
-
-Discovery
-
-Architecture
-
-Modules
-
-Database
-
-Execution
-
-Documentation
-
-Security
-
-Performance
-
-Overall Readiness
+| ID | Description | Priority | Owner |
+|----|-------------|----------|-------|
+| OI-001 | | High | |
 
 ------------------------------------------------------------------------------
 
-# FINAL DECISION
+# BLOCKERS
 
-☐ Geliştirmeye Hazır
+## Purpose
 
-☐ Kısmen Hazır
+Projeyi ilerletmeyi engelleyen konuları listeler.
 
-☐ Revizyon Gerekli
-
-☐ Başlatılmamalı
-
-------------------------------------------------------------------------------
-
-# APPROVAL
-
-Reviewer :
-
-Approval Date :
-
-Comments :
+| ID | Blocker | Impact | Resolution |
+|----|----------|--------|------------|
+| BLK-001 | | | |
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# NEXT ACTIONS
 
-İyi bir proje checklist'i;
+## Purpose
 
-yalnızca kutucuk işaretlemek değildir.
+Bir sonraki yapılması gereken işleri listeler.
 
-Projenin;
+| Order | Action |
+|-------|--------|
+| 1 | |
+| 2 | |
+| 3 | |
 
-eksiksiz,
+------------------------------------------------------------------------------
 
-tutarlı,
+# COMPLETION SUMMARY
 
-uygulanabilir,
+## Purpose
 
-geliştirilebilir
+Projenin mevcut durumunu kısa şekilde özetler.
 
-ve güvenli
+## Instructions
 
-olduğunu doğrulayan son kalite kapısıdır.
+En fazla 10 madde yaz.
+
+------------------------------------------------------------------------------
+
+# CHECKLIST RULES
+
+Bu belge statik bir şablon değildir.
+
+Output Agent;
+
+- Gerçekleşen çalışmaları işaretlemelidir.
+- Gerçekleşmeyen çalışmaları boş bırakmalıdır.
+- Varsayım yapmamalıdır.
+- Eksikleri görünür şekilde raporlamalıdır.
+
+------------------------------------------------------------------------------
+
+# QUALITY GATE
+
+Bir sonraki aşamaya geçmeden önce aşağıdaki kontroller yapılmalıdır.
+
+✓ Gerekli belgeler oluşturuldu mu?
+
+✓ Belgeler doğrulandı mı?
+
+✓ Referans zinciri tamamlandı mı?
+
+✓ Kritik blocker bulunuyor mu?
+
+✓ Açık maddeler raporlandı mı?
+
+Bu kontroller tamamlanmadan proje "tamamlandı" olarak işaretlenmemelidir.
+
+------------------------------------------------------------------------------
+
+# DOCUMENT STATUS
+
+| Item | Status |
+|------|--------|
+| Checklist Updated | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
+
+------------------------------------------------------------------------------

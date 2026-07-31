@@ -1,263 +1,253 @@
-# MODULES_OUTPUT
+# MODULES
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Module Agent tarafından oluşturulur.
+Bu belge, sistemin modüler yapısını tanımlar.
 
-Amacı;
+Amaç;
 
-- Sistemi bağımsız modüllere ayırmak
-- Modüllerin sorumluluklarını belirlemek
+- Sistemi yönetilebilir modüllere ayırmak
+- Her modülün sorumluluğunu belirlemek
 - Modüller arası ilişkileri tanımlamak
-- Geliştirme sırasını oluşturmak
-- Bağımlılıkları belirlemektir.
+- Geliştirme önceliklerini belirlemek
+- Sonraki Agent'lar için referans oluşturmaktır.
 
-Bu belge tamamlanmadan Database ve Execution Agent çalışmamalıdır.
-
-------------------------------------------------------------------------------
-
-# PROJECT INFORMATION
-
-Project Name :
-
-Prepared By :
-
-Created Date :
+Bu belge Module Agent tarafından üretilir.
 
 ------------------------------------------------------------------------------
 
-# MODULE SUMMARY
+# MODULE OVERVIEW
 
-Toplam Modül Sayısı :
+## Purpose
 
-Core Module :
+Projedeki tüm modüllerin genel özetini sunar.
 
-Supporting Module :
+## Instructions
 
-Shared Module :
-
-External Module :
+- Modül sayısını belirt.
+- Genel modüler yapı hakkında kısa açıklama yap.
 
 ------------------------------------------------------------------------------
 
 # MODULE LIST
 
-Her modül aşağıdaki bilgilerle tanımlanmalıdır.
+## Purpose
 
-Module Name
+Projedeki tüm modülleri listeler.
 
-Purpose
+## Instructions
 
-Description
+Her modül için benzersiz ID oluştur.
 
-Priority
+Format:
 
-Complexity
+MOD-001
 
-Dependencies
+## Output
 
-Estimated Size
-
-Owner
-
-Status
+| Module ID | Module Name | Priority | Status |
+|------------|-------------|----------|--------|
+| MOD-001 | | Critical | Proposed |
 
 ------------------------------------------------------------------------------
 
 # MODULE DETAILS
 
-Her modül için aşağıdaki başlıklar oluşturulmalıdır.
+## Purpose
 
-Module Name :
+Her modülün ayrıntılı açıklamasını içerir.
 
-Description :
+## Instructions
 
-Responsibilities :
+Her modül için aşağıdaki bilgiler yazılmalıdır.
 
-Business Rules :
+## Output
 
-Inputs :
+### Module
 
-Outputs :
-
-Dependencies :
-
-External Integrations :
-
-Security Notes :
-
-Performance Notes :
-
-Future Improvements :
+| Field | Value |
+|-------|-------|
+| Module ID | MOD-001 |
+| Name | |
+| Purpose | |
+| Responsibilities | |
+| Priority | |
+| Estimated Complexity | Low / Medium / High |
 
 ------------------------------------------------------------------------------
 
-# MODULE RELATIONSHIPS
+# REQUIREMENT TRACEABILITY
 
-One-to-One
+## Purpose
 
-One-to-Many
+Modülün hangi gereksinimleri karşıladığını gösterir.
 
-Many-to-Many
+## Instructions
 
-Shared Services
+Her modül;
 
-Common Components
+en az bir Functional Requirement'a bağlı olmalıdır.
 
-------------------------------------------------------------------------------
+## Output
 
-# MODULE DEPENDENCIES
-
-Bağımlılık grafiği.
-
-Hangi modül önce geliştirilmelidir?
-
-Hangi modül bekleyebilir?
-
-Kritik bağımlılıklar.
+| Module | Discovery References |
+|----------|----------------------|
+| MOD-001 | FR-001, FR-004 |
 
 ------------------------------------------------------------------------------
 
-# DEVELOPMENT ORDER
+# ARCHITECTURE TRACEABILITY
 
-Phase 1
+## Purpose
 
-Phase 2
+Modülün mimaride hangi kararlara bağlı olduğunu gösterir.
 
-Phase 3
+## Output
 
-Phase 4
-
-Phase 5
-
-Her faz için geliştirilecek modüller belirtilmelidir.
+| Module | ADR References |
+|----------|----------------|
+| MOD-001 | ADR-001 |
 
 ------------------------------------------------------------------------------
 
-# MODULE RESPONSIBILITY MATRIX
+# DEPENDENCIES
+
+## Purpose
+
+Modüller arası bağımlılıkları tanımlar.
+
+## Instructions
+
+Bağımlılık türü belirtilmelidir.
+
+## Output
+
+| Module | Depends On | Dependency Type |
+|----------|------------|-----------------|
+| MOD-001 | MOD-003 | Functional |
+
+Dependency Type;
+
+- Functional
+- Technical
+- Data
+- Integration
+
+------------------------------------------------------------------------------
+
+# DATA OWNERSHIP
+
+## Purpose
+
+Her modülün sahip olduğu verileri belirtir.
+
+## Output
+
+| Module | Main Entities |
+|----------|---------------|
+| MOD-001 | |
+
+------------------------------------------------------------------------------
+
+# PUBLIC INTERFACES
+
+## Purpose
+
+Modülün dış dünyaya sunduğu servisleri tanımlar.
+
+## Output
+
+| Module | API / Service |
+|----------|---------------|
+| MOD-001 | |
+
+------------------------------------------------------------------------------
+
+# DEVELOPMENT PRIORITY
+
+## Purpose
+
+Geliştirme sırasını belirler.
+
+## Instructions
 
 Her modül için;
 
-Primary Responsibility
+- Priority
+- Reason
 
-Secondary Responsibility
+belirtilmelidir.
 
-Shared Responsibility
+## Output
 
-------------------------------------------------------------------------------
-
-# SHARED COMPONENTS
-
-Authentication
-
-Authorization
-
-Logging
-
-Configuration
-
-Notification
-
-File Management
-
-Cache
-
-Common Utilities
-
-------------------------------------------------------------------------------
-
-# EXTERNAL MODULES
-
-Üçüncü parti servisler.
-
-Harici API'ler.
-
-Ödeme sistemleri.
-
-Mail servisleri.
-
-Kimlik doğrulama servisleri.
+| Module | Priority | Reason |
+|----------|----------|--------|
+| MOD-001 | Critical | |
 
 ------------------------------------------------------------------------------
 
 # MODULE RISKS
 
-Teknik Riskler
+## Purpose
 
-İş Riskleri
+Her modülün teknik risklerini açıklar.
 
-Performans Riskleri
+## Instructions
 
-Bakım Riskleri
+Her risk için;
 
-------------------------------------------------------------------------------
+- Etki
+- Olasılık
+- Çözüm
 
-# MODULE DIAGRAMS
+belirtilmelidir.
 
-Module Diagram
+## Output
 
-Dependency Diagram
-
-Interaction Diagram
-
-Communication Diagram
-
-(Not: İstenirse bu diyagramlar otomatik üretilir.)
+| Module | Risk | Impact | Mitigation |
+|----------|------|--------|------------|
+| MOD-001 | | | |
 
 ------------------------------------------------------------------------------
 
-# NEXT AGENT HANDOVER
+# MODULE SUMMARY
 
-Sonraki Agent :
+## Purpose
 
-DATABASE_AGENT
+Tüm modüler yapıyı özetler.
 
-Hazır Bilgiler
+## Instructions
 
-Veri gereksinimleri
-
-Kritik ilişkiler
-
-Riskler
-
-Açık sorular
-
-Öncelikler
+En fazla 10 madde yaz.
 
 ------------------------------------------------------------------------------
 
-# QUALITY CHECK
+# TRACEABILITY CHECK
 
-☐ Tüm modüller tanımlandı
+Aşağıdaki kontroller yapılmalıdır.
 
-☐ Sorumluluklar ayrıldı
+✓ Tüm modüller ID aldı mı?
 
-☐ Bağımlılıklar belirlendi
+✓ Tüm modüller FR referansı aldı mı?
 
-☐ Geliştirme sırası oluşturuldu
+✓ ADR referansları yazıldı mı?
 
-☐ Ortak bileşenler belirlendi
+✓ Bağımlılıklar tanımlandı mı?
 
-☐ Risk analizi yapıldı
+✓ Öncelikler belirlendi mi?
 
-☐ Diyagram ihtiyacı belirlendi
-
-☐ Sonraki Agent'a aktarım hazır
+✓ Riskler yazıldı mı?
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# DOCUMENT STATUS
 
-İyi bir modül tasarımı;
+| Item | Status |
+|------|--------|
+| Modules Completed | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
 
-çok sayıda modül oluşturmak değildir.
-
-Her modülün tek bir sorumluluğu olması,
-
-bağımsız geliştirilebilmesi,
-
-bağımsız test edilebilmesi
-
-ve sistemi büyütürken diğer modülleri mümkün olduğunca etkilememesidir.
+------------------------------------------------------------------------------

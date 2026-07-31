@@ -1,283 +1,292 @@
-# DATABASE_OUTPUT
+# DATABASE
 
 ------------------------------------------------------------------------------
 
-# PURPOSE
+# DOCUMENT PURPOSE
 
-Bu belge Database Agent tarafından oluşturulur.
+Bu belge, projenin mantıksal veri modelini tanımlar.
 
-Amacı;
+Amaç;
 
-- Veri modelini oluşturmak
-- İş kurallarını veritabanına yansıtmak
-- Performans ve ölçeklenebilirliği planlamak
-- Güvenliği değerlendirmek
-- Geliştirme ekibine uygulanabilir bir veri modeli sunmaktır.
+- Veritabanı yapısını oluşturmak
+- Veri bütünlüğünü sağlamak
+- Modüller ile veri ilişkisini göstermek
+- Performans kararlarını belgelemek
+- Sonraki geliştirme aşamaları için referans oluşturmaktır.
 
-Bu belge tamamlanmadan geliştirme aşamasına geçilmemelidir.
-
-------------------------------------------------------------------------------
-
-# PROJECT INFORMATION
-
-Project Name :
-
-Prepared By :
-
-Created Date :
-
-------------------------------------------------------------------------------
-
-# DATABASE SUMMARY
-
-Database Engine :
-
-Version :
-
-Toplam Tablo :
-
-Toplam Entity :
-
-Toplam Relationship :
-
-Tahmini Veri Hacmi :
-
-Tahmini Günlük İşlem :
+Bu belge Database Agent tarafından üretilir.
 
 ------------------------------------------------------------------------------
 
 # DATABASE OVERVIEW
 
-Genel veri modeli.
+## Purpose
 
-Temel tasarım yaklaşımı.
+Veritabanının genel yapısını özetler.
 
-Normalizasyon seviyesi.
+## Instructions
 
-Önemli tasarım kararları.
+Aşağıdaki bilgileri yazın.
+
+- Veritabanı tipi
+- Genel yaklaşım
+- Veri modelleme stratejisi
+- Kullanılan temel prensipler
+
+------------------------------------------------------------------------------
+
+# DATABASE TECHNOLOGY
+
+## Purpose
+
+Kullanılan veritabanı teknolojisini açıklar.
+
+## Output
+
+| Item | Value |
+|------|-------|
+| Database | |
+| Version | |
+| ORM / Driver | |
+| Migration Tool | |
 
 ------------------------------------------------------------------------------
 
 # ENTITY LIST
 
-Her Entity için;
+## Purpose
 
-Entity Name
+Projedeki tüm ana tabloları listeler.
 
-Purpose
+## Instructions
 
-Description
+Her tablo için benzersiz ID oluştur.
 
-Priority
+Format
 
-Relationships
+TBL-001
+
+## Output
+
+| Table ID | Table Name | Module | Status |
+|----------|------------|--------|--------|
+| TBL-001 | | MOD-001 | Proposed |
 
 ------------------------------------------------------------------------------
 
-# TABLE DEFINITIONS
+# ENTITY DETAILS
 
-Her tablo aşağıdaki bilgilerle tanımlanmalıdır.
+## Purpose
 
-Table Name
+Her tabloyu ayrıntılı açıklar.
 
-Purpose
+## Instructions
 
-Primary Key
+Her tablo için aşağıdaki bilgiler yazılmalıdır.
 
-Foreign Keys
+## Output
 
-Indexes
-
-Constraints
-
-Estimated Row Count
-
-Growth Estimate
+| Field | Value |
+|-------|-------|
+| Table ID | |
+| Table Name | |
+| Purpose | |
+| Module Reference | |
+| Functional Requirement References | |
+| Estimated Record Volume | |
 
 ------------------------------------------------------------------------------
 
 # COLUMN DEFINITIONS
 
-Her tablo için;
+## Purpose
 
-Column Name
+Alanları tanımlar.
 
-Data Type
+## Output
 
-Nullable
-
-Default Value
-
-Validation Rules
-
-Description
+| Column | Type | Nullable | Default | Description |
+|--------|------|----------|----------|-------------|
+| | | | | |
 
 ------------------------------------------------------------------------------
 
-# RELATIONSHIPS
+# PRIMARY KEYS
 
-One-to-One
+## Purpose
 
-One-to-Many
+Primary Key yapısını açıklar.
 
-Many-to-Many
+## Output
 
-Cascade Rules
-
-Delete Rules
-
-Update Rules
+| Table | Primary Key | Strategy |
+|--------|-------------|----------|
+| | | UUID / Auto Increment |
 
 ------------------------------------------------------------------------------
 
-# BUSINESS RULES
+# FOREIGN KEYS
 
-Veritabanında uygulanacak iş kuralları.
+## Purpose
 
-Unique kuralları.
+Tablolar arası ilişkileri açıklar.
 
-Validation kuralları.
+## Output
 
-Referential Integrity.
+| Table | Foreign Key | References | Relationship |
+|--------|-------------|------------|--------------|
+| | | | One-to-Many |
 
 ------------------------------------------------------------------------------
 
 # INDEX STRATEGY
 
-Primary Index
+## Purpose
 
-Unique Index
+Performans amacıyla oluşturulan indeksleri açıklar.
 
-Composite Index
+## Instructions
 
-Foreign Key Index
+Her indeks için gerekçe belirtilmelidir.
 
-Search Index
+## Output
 
-Full Text Index
-
-------------------------------------------------------------------------------
-
-# PERFORMANCE STRATEGY
-
-Caching
-
-Partitioning
-
-Archiving
-
-Read/Write Separation
-
-Pagination
-
-Query Optimization
+| Table | Index | Reason |
+|--------|-------|--------|
+| | | |
 
 ------------------------------------------------------------------------------
 
-# SECURITY
+# CONSTRAINTS
 
-Sensitive Data
+## Purpose
 
-Encrypted Fields
+Veri bütünlüğünü sağlayan kuralları açıklar.
 
-Hashed Fields
+## Output
 
-Audit Fields
-
-Retention Policy
-
-KVKK / GDPR
-
-------------------------------------------------------------------------------
-
-# BACKUP & RECOVERY
-
-Backup Strategy
-
-Backup Frequency
-
-Recovery Strategy
-
-Disaster Recovery
+| Constraint | Description |
+|------------|-------------|
+| NOT NULL | |
+| UNIQUE | |
+| CHECK | |
+| FOREIGN KEY | |
 
 ------------------------------------------------------------------------------
 
-# MIGRATION PLAN
+# AUDIT STRATEGY
 
-Migration Order
+## Purpose
 
-Dependencies
+Kayıtların yaşam döngüsünü tanımlar.
 
-Rollback Strategy
+## Instructions
 
-------------------------------------------------------------------------------
+Aşağıdaki alanların kullanımı değerlendirilmelidir.
 
-# DATABASE DIAGRAMS
+- created_at
+- updated_at
+- deleted_at
+- created_by
+- updated_by
 
-ER Diagram
-
-Logical Database Diagram
-
-Physical Database Diagram
-
-Relationship Diagram
-
-(Not: İstenirse otomatik üretilir.)
+Kullanılmayacaksa nedeni belirtilmelidir.
 
 ------------------------------------------------------------------------------
 
-# NEXT AGENT HANDOVER
+# NORMALIZATION
 
-Next Agent :
+## Purpose
 
-EXECUTION_AGENT
+Normalizasyon seviyesini açıklar.
 
-Hazır Bilgiler
+## Instructions
 
-Geliştirme öncelikleri
-
-Riskler
-
-Açık Sorular
-
-Bağımlılıklar
+- Normalizasyon seviyesi
+- Denormalizasyon varsa gerekçesi
 
 ------------------------------------------------------------------------------
 
-# QUALITY CHECK
+# PERFORMANCE CONSIDERATIONS
 
-☐ Tüm tablolar tanımlandı
+## Purpose
 
-☐ Entity'ler doğrulandı
+Performans kararlarını açıklar.
 
-☐ İlişkiler oluşturuldu
+## Instructions
 
-☐ İş kuralları yazıldı
+Örneğin;
 
-☐ Performans değerlendirildi
-
-☐ Güvenlik değerlendirildi
-
-☐ Diyagram ihtiyacı belirlendi
-
-☐ Sonraki Agent'a aktarım hazır
+- Büyük tablolar
+- Sık sorgular
+- Partition
+- Cache desteği
+- Arşivleme
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# DATABASE RISKS
 
-İyi bir veritabanı tasarımı;
+## Purpose
 
-çok tablo oluşturmak değildir.
+Veritabanına ait teknik riskleri açıklar.
 
-İş kurallarını doğru temsil eden,
+## Output
 
-performanslı,
+| Risk ID | Description | Impact | Mitigation |
+|----------|-------------|--------|------------|
+| DBR-001 | | | |
 
-güvenli,
+------------------------------------------------------------------------------
 
-ölçeklenebilir
+# TRACEABILITY
 
-ve sürdürülebilir
+## Purpose
 
-bir veri modeli oluşturmaktır.
+Veri modelinin kaynaklarını gösterir.
+
+## Output
+
+| Table | Module | Functional Requirements |
+|--------|--------|-------------------------|
+| TBL-001 | MOD-001 | FR-001 |
+
+------------------------------------------------------------------------------
+
+# DATABASE SUMMARY
+
+## Purpose
+
+Veritabanını en fazla 10 maddeyle özetler.
+
+------------------------------------------------------------------------------
+
+# TRACEABILITY CHECK
+
+Aşağıdaki kontroller yapılmalıdır.
+
+✓ Tüm tablolar ID aldı mı?
+
+✓ Modül referansları yazıldı mı?
+
+✓ Functional Requirement referansları yazıldı mı?
+
+✓ Foreign Key ilişkileri tanımlandı mı?
+
+✓ Veri bütünlüğü açıklandı mı?
+
+✓ Performans kararları yazıldı mı?
+
+✓ Riskler değerlendirildi mi?
+
+------------------------------------------------------------------------------
+
+# DOCUMENT STATUS
+
+| Item | Status |
+|------|--------|
+| Database Completed | ☐ |
+| Reviewed | ☐ |
+| Approved | ☐ |
+
+------------------------------------------------------------------------------

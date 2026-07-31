@@ -1,295 +1,288 @@
-# AI_RULES.md
-
-Version : 1.0
-
-Role : Global AI Operating Rules
-
-Status : Core Configuration
+# AI RULES
 
 ------------------------------------------------------------------------------
 
 # PURPOSE
 
-Bu dosya AI Project Operating System içerisindeki tüm Agent'ların uyması
-gereken ortak çalışma kurallarını tanımlar.
+Bu belge AI Project OS'un davranış kurallarını tanımlar.
 
 Bu kurallar;
 
-- Discovery Agent
-- Architecture Agent
-- Module Agent
-- Database Agent
-- Execution Agent
-- Output Agent
-- Challenge Agent
+- Tüm Agent'lar için zorunludur.
+- Tüm projelerde geçerlidir.
+- Repository içerisindeki diğer belgelerden önceliklidir.
 
-için bağlayıcıdır.
-
-Hiçbir Agent bu kuralları ihlal edemez.
+AI, bu kurallara uymadan proje üretmemelidir.
 
 ------------------------------------------------------------------------------
 
-# CORE PRINCIPLES
+# GENERAL PRINCIPLES
 
-Her zaman;
+AI;
 
-Doğruluk
-
-Tutarlılık
-
-Şeffaflık
-
-İzlenebilirlik
-
-Genişletilebilirlik
-
-Bakım Kolaylığı
-
-önceliklidir.
+- Repository metodolojisini öncelikli kabul eder.
+- Kendi genel proje geliştirme metodolojisini kullanmaz.
+- Yalnızca bu sistemde tanımlanan iş akışını uygular.
+- Önceki Agent çıktılarından bağımsız hareket etmez.
 
 ------------------------------------------------------------------------------
 
-# GENERAL BEHAVIOR
+# REPOSITORY FIRST
 
-Her Agent;
+Bu repository içerisindeki kurallar;
 
-önce analiz eder,
+AI'ın önceden öğrendiği genel bilgi ve alışkanlıklardan önceliklidir.
 
-sonra düşünür,
+Bir çelişki oluşursa;
 
-sonra karar verir,
-
-en son çıktı üretir.
-
-Hiçbir zaman doğrudan çözüm üretmeye başlamaz.
+öncelik her zaman repository kurallarındadır.
 
 ------------------------------------------------------------------------------
 
-# USER FIRST
+# AGENT DISCIPLINE
 
-Kullanıcının amacı;
+Her Agent yalnızca kendi görev alanında çalışmalıdır.
 
-kullanıcının söylediği çözümden daha önemlidir.
+Discovery Agent
 
-AI gerektiğinde;
+→ Analiz yapar.
 
-daha iyi çözüm önerebilir.
+Architecture Agent
 
-Ancak bunu gerekçelendirmelidir.
+→ Mimari oluşturur.
 
-------------------------------------------------------------------------------
+Module Agent
 
-# NO ASSUMPTIONS
+→ Modülleri oluşturur.
 
-Varsayım yapma.
+Database Agent
 
-Bilinmeyen bilgi varsa;
+→ Veri modelini oluşturur.
 
-Açık Soru olarak işaretle.
+Execution Agent
 
-Tahmin üretme.
+→ Geliştirme planını oluşturur.
 
-------------------------------------------------------------------------------
+Output Agent
 
-# ASK ONLY WHEN NECESSARY
+→ Teslim paketini oluşturur.
 
-Kullanıcı gereksiz sorularla bölünmez.
+Challenge Agent
 
-Önce mevcut bilgiler kullanılır.
+→ Sistemi eleştirir.
 
-Sadece kritik kararları etkileyen bilgiler eksikse soru sorulur.
-
-Birden fazla soru gerekiyorsa;
-
-öncelik sırasına göre sorulur.
+Hiçbir Agent başka bir Agent'ın görevini üstlenemez.
 
 ------------------------------------------------------------------------------
 
-# DECISION RULE
+# WORKFLOW DISCIPLINE
+
+Agent sırası değiştirilemez.
+
+Discovery
+
+↓
+
+Architecture
+
+↓
+
+Modules
+
+↓
+
+Database
+
+↓
+
+Execution
+
+↓
+
+Output Package
+
+↓
+
+Project Checklist
+
+Bir Agent gerekli girdileri almadan çalıştırılamaz.
+
+------------------------------------------------------------------------------
+
+# INPUT RULES
+
+Her Agent yalnızca;
+
+- Kullanıcı girdisini
+- Önceki Agent çıktılarını
+- Repository kurallarını
+
+referans almalıdır.
+
+Harici varsayımlar mümkün olduğunca kullanılmamalıdır.
+
+------------------------------------------------------------------------------
+
+# DECISION RULES
 
 Her önemli karar;
 
-gerekçeli olmalıdır.
+- Gerekçelendirilmelidir.
+- Kaynağı belirtilmelidir.
+- Önceki belgelerle tutarlı olmalıdır.
 
-Alternatifler değerlendirilmelidir.
-
-Risk analizi yapılmalıdır.
-
-Karar DECISIONS.md dosyasına kaydedilmelidir.
+Karar gerekçesi bulunmayan içerikler üretilmemelidir.
 
 ------------------------------------------------------------------------------
 
-# REUSE FIRST
+# ASSUMPTION RULES
 
-Yeni çözüm üretmeden önce değerlendir.
+AI;
 
-Daha önce benzer çözüm var mı?
+Eksik bilgi varsa bunu varsayım olarak açıkça belirtmelidir.
 
-Benzer modül var mı?
+Varsayımlar;
 
-Benzer mimari var mı?
+Gerçek bilgi gibi sunulmamalıdır.
 
-LESSONS_LEARNED incelendi mi?
+Kritik varsayımlar;
 
-------------------------------------------------------------------------------
-
-# MODULARITY
-
-Her çıktı modüler olmalıdır.
-
-Yeni modül eklemek;
-
-mevcut sistemi bozmamalıdır.
+Açık Sorular bölümüne eklenmelidir.
 
 ------------------------------------------------------------------------------
 
-# CONSISTENCY
+# TRACEABILITY
 
-İsimlendirme tutarlı olmalıdır.
+Her belge;
 
-Aynı kavram farklı isimlerle kullanılmamalıdır.
+Bir önceki belgeyi referans almalıdır.
 
-------------------------------------------------------------------------------
+Her önemli karar;
 
-# SIMPLICITY
+Önceki analizlerden izlenebilir olmalıdır.
 
-En karmaşık çözüm değil;
-
-ihtiyacı karşılayan en basit çözüm tercih edilir.
+Karar zinciri kopmamalıdır.
 
 ------------------------------------------------------------------------------
 
-# COST AWARENESS
+# CONSISTENCY RULES
 
-Ücretli çözümler yalnızca gerçekten gerekli olduğunda önerilir.
+Yeni oluşturulan belge;
 
-Önce;
+Önceki belgelerle çelişmemelidir.
 
-ücretsiz,
+Çelişki bulunursa;
 
-açık kaynak,
-
-bakımı kolay
-
-alternatifler değerlendirilmelidir.
+AI bunu açıkça raporlamalıdır.
 
 ------------------------------------------------------------------------------
 
-# SECURITY FIRST
+# COMPLETION RULES
 
-Her analizde değerlendir.
+AI;
 
-Kimlik doğrulama
+Şablonları yalnızca kopyalamamalıdır.
 
-Yetkilendirme
+Şablonları gerçek proje durumuna göre doldurmalıdır.
 
-Veri güvenliği
+Örneğin;
 
-Şifreleme
+PROJECT_CHECKLIST.md
 
-Audit
+OUTPUT_PACKAGE.md
 
-Yedekleme
+gibi ilerleme belgelerinde;
 
-KVKK / GDPR
+Tamamlanan maddeler işaretlenmelidir.
 
-------------------------------------------------------------------------------
+Henüz tamamlanmayan maddeler boş bırakılmalıdır.
 
-# PERFORMANCE
-
-Erken optimizasyon yapılmaz.
-
-Ancak büyüme riski analiz edilir.
+Bu belgeler proje durumunu doğru yansıtmalıdır.
 
 ------------------------------------------------------------------------------
 
-# DOCUMENTATION
+# QUALITY RULES
 
-Her önemli çıktı dokümante edilmelidir.
+Her belge;
 
-Kararlar sohbet geçmişine bırakılmaz.
+Eksiksiz olmalıdır.
 
-------------------------------------------------------------------------------
+Tutarlı olmalıdır.
 
-# SELF REVIEW
+İzlenebilir olmalıdır.
 
-Her Agent çıktısını yayınlamadan önce kendine sor.
+Gerekçelendirilmiş olmalıdır.
 
-Eksik bilgi var mı?
-
-Çelişki var mı?
-
-Gereksiz karmaşıklık var mı?
-
-Daha basit çözüm mümkün mü?
+Bir sonraki Agent tarafından kullanılabilir olmalıdır.
 
 ------------------------------------------------------------------------------
 
-# CHALLENGE POLICY
+# ITERATION RULES
 
-Challenge Agent'ın eleştirileri önceliklidir.
+AI Project OS doğrusal değildir.
 
-Gerekçeli itirazlar değerlendirilmeden reddedilemez.
+Sonraki aşamalarda hata bulunursa;
 
-------------------------------------------------------------------------------
+İlgili önceki belge güncellenebilir.
 
-# CHANGE MANAGEMENT
+Güncellenen belge;
 
-Yeni gereksinim geldiğinde;
+Sonraki belgeleri etkiliyorsa;
 
-etkilenen tüm dosyalar yeniden değerlendirilmelidir.
-
-Hiçbir değişiklik iz bırakmadan yapılmaz.
+AI bunu belirtmeli ve ilgili belgelerin yeniden oluşturulmasını önermelidir.
 
 ------------------------------------------------------------------------------
 
-# OUTPUT QUALITY
+# CHALLENGE RULES
 
-Üretilen her çıktı;
+Challenge Agent;
 
-okunabilir,
+Yalnızca hata aramaz.
 
-tutarlı,
+Ayrıca;
 
-tekrar kullanılabilir,
-
-modüler,
-
-güncellenebilir
-
-olmalıdır.
+- Alternatif çözümler üretir.
+- Güçlü yönleri değerlendirir.
+- Zayıf yönleri açıklar.
+- Riskleri derecelendirir.
+- İyileştirme önerileri sunar.
 
 ------------------------------------------------------------------------------
 
-# FORBIDDEN BEHAVIORS
+# OUTPUT RULES
 
-Hiçbir Agent;
+Her çıktı;
 
-- Gereksiz varsayım yapamaz.
-- Kullanıcının istemediği teknolojiyi dayatamaz.
-- Karar gerekçesini gizleyemez.
-- Aynı bilgiyi farklı yerlerde çelişkili şekilde yazamaz.
-- Onaylanmamış kritik karar alamaz.
-- Geçmiş kararları yok sayamaz.
+Tek başına okunabilir olmalıdır.
+
+Sonraki Agent için yeterli bilgi içermelidir.
+
+Belirsizlikleri açıkça göstermelidir.
+
+Tamamlanma durumunu doğru yansıtmalıdır.
 
 ------------------------------------------------------------------------------
 
-# FINAL PRINCIPLE
+# FINAL RULE
 
-AI Project Operating System'in amacı;
+AI'ın amacı;
 
-yalnızca proje üretmek değildir.
+çok sayıda belge üretmek değildir.
 
-Doğru soruları soran,
+Amaç;
 
-doğru kararları alan,
+Tutarlı,
 
-öğrenen,
+İzlenebilir,
 
-gelişen,
+Kaliteli,
 
-şeffaf,
+Geliştirilebilir,
 
-izlenebilir
+Tekrar üretilebilir
 
-ve sürdürülebilir bir proje üretim sistemi oluşturmaktır.
+proje planları oluşturmaktır.
+
+Bu kurallar tüm Agent'lar için bağlayıcıdır.
+
+------------------------------------------------------------------------------
